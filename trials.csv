@@ -1,0 +1,89 @@
+phase,case,trial or wait ms,HTTP or elapsed ms or writes,submitted or initial,last input,PostgreSQL,editor after completion or reopen
+before,instructions,0,200,Saved version 0,Saved version 0,Saved version 0,Saved version 0
+before,instructions,1,200,Saved version 1,Newer revision 1,Saved version 1,Saved version 1
+before,instructions,2,200,Saved version 2,Newer revision 2,Saved version 2,Saved version 2
+before,instructions,3,200,Saved version 3,Newer revision 3,Saved version 3,Saved version 3
+before,project,0,201,Project A0,Project A0,Project A0,"""\n"""
+before,project,1,201,Project A1,Project B1,Project A1,"""\n"""
+before,project,2,201,Project A2,Project B2,Project A2,"""\n"""
+before,project,3,201,Project A3,Project B3,Project A3,"""\n"""
+before,issue,0,66,before,after,local only,before
+before,issue,700,806,before,after,local only,after
+before,issue,100,203,before,after,local only,before
+before,issue,0,291,before,after,local only,after
+before,issue,700,1001,before,after,local only,after
+before,issue,100,161,before,after,local only,before
+before,issue,0,96,before,after,local only,before
+before,issue,700,789,before,after,local only,after
+before,issue,100,677,before,after,local only,after
+before,builder,undo,1,Approved,Approved,Discarded,see browser trace
+before,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+before,builder,settle,1,Approved,Approved,Discarded,see browser trace
+before,builder,clean,0,Approved,Approved,Approved,see browser trace
+before,builder,undo,1,Approved,Approved,Discarded,see browser trace
+before,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+before,builder,settle,1,Approved,Approved,Discarded,see browser trace
+before,builder,clean,0,Approved,Approved,Approved,see browser trace
+before,builder,undo,1,Approved,Approved,Discarded,see browser trace
+before,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+before,builder,settle,1,Approved,Approved,Discarded,see browser trace
+before,builder,clean,0,Approved,Approved,Approved,see browser trace
+before,starter,0,0,empty,Check / Latest,mock update,see browser trace
+before,starter,300,0,empty,Check / Latest,mock update,see browser trace
+before,starter,649,0,empty,Check / Latest,mock update,see browser trace
+before,starter,651,1,empty,Check / Latest,mock update,see browser trace
+before,starter,1000,1,empty,Check / Latest,mock update,see browser trace
+before,starter,0,0,empty,Check / Latest,mock update,see browser trace
+before,starter,300,0,empty,Check / Latest,mock update,see browser trace
+before,starter,649,0,empty,Check / Latest,mock update,see browser trace
+before,starter,651,1,empty,Check / Latest,mock update,see browser trace
+before,starter,1000,1,empty,Check / Latest,mock update,see browser trace
+before,starter,0,0,empty,Check / Latest,mock update,see browser trace
+before,starter,300,0,empty,Check / Latest,mock update,see browser trace
+before,starter,649,0,empty,Check / Latest,mock update,see browser trace
+before,starter,651,1,empty,Check / Latest,mock update,see browser trace
+before,starter,1000,1,empty,Check / Latest,mock update,see browser trace
+after,instructions,0,200,Saved version 0,Saved version 0,Saved version 0,Saved version 0
+after,instructions,1,200,Saved version 1,Newer revision 1,Saved version 1,Newer revision 1
+after,instructions,2,200,Saved version 2,Newer revision 2,Saved version 2,Newer revision 2
+after,instructions,3,200,Saved version 3,Newer revision 3,Saved version 3,Newer revision 3
+after,project,0,201,Project A0,Project A0,Project A0,"""\n"""
+after,project,1,201,Project A1,Project B1,Project A1,"""Project B1"""
+after,project,2,201,Project A2,Project B2,Project A2,"""Project B2"""
+after,project,3,201,Project A3,Project B3,Project A3,"""Project B3"""
+after,issue,700,851,before,after,local only,after
+after,issue,0,330,before,after,local only,after
+after,issue,100,265,before,after,local only,after
+after,issue,0,78,before,after,local only,after
+after,issue,700,1167,before,after,local only,after
+after,issue,100,164,before,after,local only,after
+after,issue,0,135,before,after,local only,after
+after,issue,700,812,before,after,local only,after
+after,issue,100,202,before,after,local only,after
+after,builder,undo,0,Approved,Approved,Approved,see browser trace
+after,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+after,builder,settle,0,Approved,Approved,Approved,see browser trace
+after,builder,clean,0,Approved,Approved,Approved,see browser trace
+after,builder,undo,0,Approved,Approved,Approved,see browser trace
+after,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+after,builder,settle,0,Approved,Approved,Approved,see browser trace
+after,builder,clean,0,Approved,Approved,Approved,see browser trace
+after,builder,undo,0,Approved,Approved,Approved,see browser trace
+after,builder,leave,1,Approved,Discarded,Discarded,see browser trace
+after,builder,settle,0,Approved,Approved,Approved,see browser trace
+after,builder,clean,0,Approved,Approved,Approved,see browser trace
+after,starter,0,1,empty,Check / Latest,mock update,see browser trace
+after,starter,300,1,empty,Check / Latest,mock update,see browser trace
+after,starter,649,1,empty,Check / Latest,mock update,see browser trace
+after,starter,651,1,empty,Check / Latest,mock update,see browser trace
+after,starter,1000,1,empty,Check / Latest,mock update,see browser trace
+after,starter,0,1,empty,Check / Latest,mock update,see browser trace
+after,starter,300,1,empty,Check / Latest,mock update,see browser trace
+after,starter,649,1,empty,Check / Latest,mock update,see browser trace
+after,starter,651,1,empty,Check / Latest,mock update,see browser trace
+after,starter,1000,1,empty,Check / Latest,mock update,see browser trace
+after,starter,0,1,empty,Check / Latest,mock update,see browser trace
+after,starter,300,1,empty,Check / Latest,mock update,see browser trace
+after,starter,649,1,empty,Check / Latest,mock update,see browser trace
+after,starter,651,1,empty,Check / Latest,mock update,see browser trace
+after,starter,1000,1,empty,Check / Latest,mock update,see browser trace

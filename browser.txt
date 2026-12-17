@@ -1,0 +1,82 @@
+Builder before
+PUT 204 Approved
+loaded Approved
+PUT 204 Discarded
+DB Discarded
+PUT 204 Discarded
+reopened Discarded
+
+Builder after
+PUT 204 Approved
+loaded Approved
+DB Approved
+PUT 204 Approved
+reopened Approved
+
+Instructions before
+MATRIX agent 0 Saved version 0 Saved version 0 200 Saved version 0 Saved version 0
+MATRIX agent 1 Saved version 1 Newer revision 1 200 Saved version 1 Saved version 1
+MATRIX agent 2 Saved version 2 Newer revision 2 200 Saved version 2 Saved version 2
+MATRIX agent 3 Saved version 3 Newer revision 3 200 Saved version 3 Saved version 3
+
+Instructions after
+MATRIX agent 0 Saved version 0 Saved version 0 200 Saved version 0 Saved version 0
+MATRIX agent 1 Saved version 1 Newer revision 1 200 Saved version 1 Newer revision 1
+SECOND SAVE 1 Newer revision 1
+MATRIX agent 2 Saved version 2 Newer revision 2 200 Saved version 2 Newer revision 2
+SECOND SAVE 2 Newer revision 2
+MATRIX agent 3 Saved version 3 Newer revision 3 200 Saved version 3 Newer revision 3
+SECOND SAVE 3 Newer revision 3
+
+Project before
+MATRIX projects 0 Project A0 Project A0 201 Project A0 [
+reopen "\n"
+MATRIX projects 1 Project A1 Project B1 201 Project A1 [
+reopen "\n"
+MATRIX projects 2 Project A2 Project B2 201 Project A2 [
+reopen "\n"
+MATRIX projects 3 Project A3 Project B3 201 Project A3 [
+reopen "\n"
+
+Project after
+MATRIX projects 0 Project A0 Project A0 201 Project A0 [
+reopen "\n"
+MATRIX projects 1 Project A1 Project B1 201 Project A1 [
+reopen "Project B1"
+MATRIX projects 2 Project A2 Project B2 201 Project A2 [
+reopen "Project B2"
+MATRIX projects 3 Project A3 Project B3 201 Project A3 [
+reopen "Project B3"
+
+Issue before
+MATRIX issue 0 66 after before Draft issue
+MATRIX issue 700 806 after after Draft issue
+MATRIX issue 100 203 after before Draft issue
+MATRIX issue 0 291 after after Draft issue
+MATRIX issue 700 1001 after after Draft issue
+MATRIX issue 100 161 after before Draft issue
+MATRIX issue 0 96 after before Draft issue
+MATRIX issue 700 789 after after Draft issue
+MATRIX issue 100 677 after after Draft issue
+
+Issue after
+MATRIX issue 700 851 after after Draft issue
+MATRIX issue 0 330 after after Draft issue
+MATRIX issue 100 265 after after Draft issue
+MATRIX issue 0 78 after after Draft issue
+MATRIX issue 700 1167 after after Draft issue
+MATRIX issue 100 164 after after Draft issue
+MATRIX issue 0 135 after after Draft issue
+MATRIX issue 700 812 after after Draft issue
+MATRIX issue 100 202 after after Draft issue
+
+Starters before
+close elapsed 200
+starter DB []
+reopened 0 1
+
+Starters after
+close elapsed 324
+PUT 200 starter
+starter DB [{"label": "Review code", "prompt": "Check recent changes"}]
+reopened 1 0

@@ -1,0 +1,205 @@
+Base with the five regression patches only
+     × flushes only complete suggestions on exit (complete=true) 643ms
+     × clears only the submitted draft (edited=true) 435ms
+     × drops a pending builder edit when the user restores the saved text 17ms
+     × asks the description editor to preserve pending text when dismissed 31ms
+     × keeps a late edit to New text open after saving 375ms
+     × keeps a late edit to Review carefully. open after saving 193ms
+      Tests  6 failed | 111 passed (117)
+
+All five changes together
+5 passed (5)
+      Tests  117 passed (117)
+   
+Expanded run
+ ✓ modals/create-project.test.tsx > CreateProjectModal > clears only the submitted draft (edited=true) 376ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > clears only the submitted draft (edited=false) 113ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > exposes full repository URLs in the repository picker 36ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > shows a workspace repository description without copying it to the resource label 280ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > reveals the start/due date pickers from the ⋯ overflow menu 312ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > focuses the editor when clicking the empty container area 46ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > lets the editor shell shrink below its content's min-content width 5ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > opens an attachment link in the app instead of the browser 6ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > leaves a web Cmd-click on an attachment link to the browser 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > leaves a web Ctrl-click on an attachment link to the browser 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > leaves a web Shift-click on an attachment link to the browser 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > leaves a web middle click on an attachment link to the browser 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > opens a desktop Cmd-click on an attachment link in the app 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > opens a desktop middle click on an attachment link in the app 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > link clicks > still opens a regular link in the browser 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > ignores presses that bubble out of a portaled overlay 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not hijack clicks that land inside the ProseMirror node 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > syncs editor content when value changes externally and editor is unfocused 5ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > treats defaultValue as mount-only 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not parse the initial defaultValue twice when markdown round-trip canonicalizes it 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not feed a locally emitted draft back through preprocessing 6ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > preprocesses the initial document once, not on every render 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > serializes each document once across the update, its emit and the echoed value 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > recognizes a synchronized value echo before preprocessing it 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not sync while a file upload is in flight (in-flight upload node must survive external value changes) 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not sync when editor is focused and has unsaved local edits 1ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > syncs even when editor is focused, as long as it is clean (focused-but-clean must not be permanently dropped) 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not sync when editor is unfocused but has unsaved local edits (blur-before-debounce window) 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > emits the adopted base when a dirty editor skips a newer server value 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > clearContent > parks the caret at the start so a select-all send cannot leave a highlight 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > flushPendingUpdate > hands back the pending markdown and cancels the debounce so it cannot fire later 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > flushPendingUpdate > returns null when nothing is pending 1ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > flushPendingUpdate > leaves the editor clean so the next value sync is no longer blocked by the dirty guard 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > flushPendingUpdate > still blocks the sync when the pending update was NOT flushed (guard intact) 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not sync when value normalizes to the current editor markdown 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > refactor safety net: imperative getMarkdown() stays untrimmed, keeping its exact current return value 1ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > flushes a pending debounced update on unmount when flushPendingOnUnmount is set 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > drops a pending debounced update on unmount by default 1ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not re-emit on unmount when the debounce already fired 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > refreshes the live placeholder getter and repaints when the placeholder prop changes 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor > does not repaint when the placeholder prop is unchanged 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > publishes true when a node starts uploading and false once it settles 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > keeps publishing true until the LAST concurrent upload settles 3ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > publishes false when a failed upload's placeholder is removed, even though the markdown never changed 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > publishes only on flips, not on every transaction 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > republishes on remount so a host can't stay gated by a dead editor's upload 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > does not subscribe at all when the host omits onUploadingChange 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — onUploadingChange (MUL-4808) > unsubscribes on unmount 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > seeds the AttachmentDownloadProvider with the caller-supplied attachments prop 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > appends a successful upload result to the provider's attachments list 4ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > hands attachment links the same records as the provider, uploads included 19ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > merges in-session uploads with the caller's attachments prop, preferring the prop on id collision 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > backfills an empty caller download_url from the session upload on id collision 2ms
+ ✓ editor/content-editor.test.tsx > ContentEditor — in-session attachment tracking (MUL-3192) > does not append a duplicate when the same upload result returns twice (paste-then-drop the same blob) 2ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > applies selected parent fields to the submitted issue without replacing its scope 1021ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > asks the description editor to preserve pending text when dismissed 25ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > dictates into the description and leaves creating to the button 88ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > uses the same attachment control as agent mode, sized to match the mic 67ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > attaches a repository with the checkout ref typed beside it 711ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > shows success feedback with a direct path to the new issue 129ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not re-render the form on each title keystroke 112ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > records only the assignee picked by hand and finally submitted 206ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > omits the ref key for a repository left on its default branch 349ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not record a remembered default assignee 194ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not record re-picking the prefilled assignee 132ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave success feedback > reports success after the persisted value resolves 84ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > records a pick made while an earlier create was in flight with that later create 140ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > refuses to create while any selected repo's branch is rejected 559ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > counts a hand pick once when the kept draft is submitted again 184ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > does not re-render the form on each title keystroke 131ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not credit an earlier hand pick to a prefilled assignee 158ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > records a hand-picked assignee kept in a reopened draft 192ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > starts a fresh create from todo without a remembered stage 106ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > forwards selected labels in the create payload so they attach in the same transaction 65ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave success feedback > still reports success under StrictMode's double-invoked mount 667ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave success feedback > waits for the latest queued value before reporting success 67ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > persists a revert to the original value through blur 18ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > persists a revert to the original value through debounce 6ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > replaces an already queued draft with the latest revert 10ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > keeps success pending until a still-debouncing revert is saved 3ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > avoids a redundant correction when the earlier request fails 2ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > honors permission revocation before draining a queued revert 3ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > cancels pending debounce and success feedback on unmount 3ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > persists a draft queued by blur after unmount without success feedback 2ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > persists an empty reverted draft after the in-flight write 2ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > keeps an unchanged confirmed value idle without issuing requests 1ms
+ ✓ settings/components/use-auto-save.test.tsx > useAutoSave reverted drafts > accepts externally confirmed saved values without writing them back 1ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > falls back to per-label attach when an older backend omits labels from the create response 67ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > refuses on keyboard submit too, not just the disabled button 1018ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > keeps status, assignee, parent, and stage for the next issue in a batch 875ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > normalises a pasted browse URL even when a branch is already filled in 552ms
+ ✓ modals/create-project.test.tsx > CreateProjectModal > filters workspace repositories by search text 742ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > keeps a field-only edit in the next batch issue when the dialog closes 878ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > preserves an unfinished next issue instead of clearing it on close 341ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > includes configured custom properties in the atomic create request 329ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > keeps the draft open and highlights the rejected custom property 363ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > keeps the same robot behind a manual choice even if the preview arrives late 96ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > removes only the rejected unavailable property from the ordinary draft before a manual retry 1247ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > drops a pending builder edit when the user restores the saved text 12ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > restores the original robot when clearing an override in a resumed AI draft 4ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > waits for a successful catalog before pruning a draft 64ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > cleans a duplicate seeded after the catalog has loaded 9ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > persists the cleaned local draft and restores it on reopening 8ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > cleans and saves a builder draft that arrives after the catalog 9ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > follows catalog deletions while preserving edits and valid selections 55ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > clears all selections for a successfully loaded empty catalog 5ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > removes only the rejected unavailable property from the comment-source draft before a manual retry 267ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not change the draft for an unlocatable property error (undefined) 78ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > preserves selections on request failure and cleans them after recovery 108ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > does not prune a late draft against cached data after a failed refresh 12ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > keeps restored selections until a stale catalog refresh settles (success) 25ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > keeps restored selections until a stale catalog refresh settles (failure) 15ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > keeps restored selections until a stale catalog refresh settles (unchanged) 17ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not change the draft for an unlocatable property error () 77ms
+ ✓ agents/create/use-create-agent-form.test.tsx > useCreateAgentForm skill reconciliation > waits for the current workspace catalog after switching workspaces 64ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not change the draft for an unlocatable property error (42) 55ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > lives in the profile beside a new-chat preview 123ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not change the draft for an unlocatable property error (property-not-submitted) 100ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not change the draft for an unlocatable property error (toString) 84ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not treat an unloaded property catalog as an unavailable property 51ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > preserves edits made while the unavailable-property error is pending 199ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > does not remove a property from a reopened draft after a late rejection 62ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > persists manual-mode uploads in the issue draft 48ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > reuses draft attachments after reopening manual create so pasted images can render and bind 46ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > prunes draft attachments the reopened description no longer references 8ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > mount prune keeps in-flight placeholders while dropping unreferenced uploaded rows 8ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > seeds the agent actor from the picked squad when switching to agent mode 72ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > shows duplicate-issue toast with a working view-existing link 118ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > falls back to a normal error toast when a 409 body does not match the duplicate schema 82ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > surfaces err.message verbatim for non-duplicate errors 82ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > falls back to the generic toast when the thrown value is not an Error 86ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > commits the picked project to the shared draft when switching to agent mode 84ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > clears a drafted project that no longer exists once the projects list loads 26ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > clears an archived project passed in by the opener, and keeps a live one 92ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > opens without a project when asked for none, over an unfinished draft's project 41ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > restores an unfinished project selection after manual create remounts 37ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > forwards parent_issue_id and falls back to seeded identifier when switching to agent mode 103ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > keeps captured context separate from the upstream description scroller 14ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > locks only a source-context parent and leaves ordinary parent controls unchanged 199ms
+ ✓ modals/create-issue-dialog.test.tsx > CreateIssueDialog sizing > opens at the size the dialog was last left at 295ms
+ ✓ modals/create-issue-dialog.test.tsx > CreateIssueDialog sizing > opens compact when the dialog was last left compact 36ms
+ ✓ modals/create-issue-dialog.test.tsx > CreateIssueDialog sizing > leaves ordinary create outside the isolated source-context path 25ms
+ ✓ modals/create-issue-dialog.test.tsx > CreateIssueDialog sizing > seeds the parent owner on the first agent-to-manual switch only 59ms
+ ✓ modals/create-issue-dialog.test.tsx > CreateIssueDialog sizing > isolates source-context drafts and preserves source identity across mode switches 119ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > submits source-context manual create through the dedicated endpoint 223ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > autosaves once a starter is complete, and not before 2010ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > hides start date behind the overflow menu and reveals it on demand 105ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > exposes the label picker on the toolbar and keeps due date in the overflow menu 36ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > hides due date behind the overflow menu and reveals it on demand 97ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > hides toolbar fields turned off in Settings → Preferences → Issue creation and re-reveals them from the overflow 239ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > keeps a hidden field on the toolbar while it holds a value 40ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > renders due date inline when enabled in Settings → Preferences → Issue creation 48ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > routes Customize fields to Settings → Preferences → Issue creation and closes the dialog 57ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > flushes only complete suggestions on exit (complete=true) 544ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > flushes only complete suggestions on exit (complete=false) 166ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > offers starters and a chat preview for a Qoder agent 23ms
+ ✓ agents/components/agent-detail-inspector.starters.test.tsx > AgentDetailInspector conversation starters > omits the editor on a backend that does not persist starters 22ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > assist-inits the agent prompt from title and description without clearing the manual draft 205ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > stale-submit draft guard > typing draft B while draft A's submit is pending survives the success (mounted) 180ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > stale-submit draft guard > an untouched mounted submit still clears and closes 89ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > stale-submit draft guard > a late success does NOT clear a draft replaced after the dialog closed 89ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > stale-submit draft guard > a late success still clears an untouched draft 86ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > upload submit gate > disables Create and shows Uploading… while an upload is in flight 412ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > upload submit gate > never submits manual create from plain Enter in the title 109ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > upload submit gate > blocks the title send chord while an upload is in flight 179ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > upload submit gate > blocks Switch to Agent while an upload is in flight 303ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > creates from the send chord in the title 332ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > creates from the send chord in the description 188ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > leaves plain Enter in the description as a newline, not a create 51ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > focuses the title instead of silently doing nothing when it is empty 83ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > creates once when the chord is pressed twice in the same tick 94ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > renders the send keycaps on Create without renaming the button 213ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > send shortcut > keeps Create focusable via aria-disabled while the title is empty 90ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > phone layout > keeps every footer control a direct child of the grid container 121ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > parked creation & handoff-safe toast (MUL-11419) > passes suppress_run when creating in a parked status and routes toast quick-start through workflow handoff confirmation 378ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > parked creation & handoff-safe toast (MUL-11419) > surfaces run_suppressed as not started without offering Move to Todo & start 870ms
+ ✓ modals/create-issue.test.tsx > CreateIssueModal > parked creation & handoff-safe toast (MUL-11419) > trusts server run_outcome over a stale local parked cache in the post-create toast 624ms
+ ✓ agents/components/agent-detail-inspector.description.test.tsx > AgentDetailInspector description limit > saves 128 emoji: counter and autosave both count code points 898ms
+ ✓ agents/components/agent-detail-inspector.description.test.tsx > AgentDetailInspector description limit > does not save 256 emoji and says by how much it is over 1280ms
+ ✓ agents/components/agent-detail-inspector.description.test.tsx > AgentDetailInspector description limit > has no UTF-16 maxLength on the textarea 55ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > keeps a late edit to New text open after saving 368ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > keeps a late edit to Review carefully. open after saving 175ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > saves only the instructions; starters live in General settings 95ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > discards unsaved edits back to the saved instructions 78ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > counts characters and previews an empty prompt without an editor 29ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > preserves an unsaved edit when the server copy changes 51ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > adopts a server change while the editor is clean 6ms
+ ✓ agents/components/tabs/instructions-tab.test.tsx > InstructionsTab > keeps submitted edits when an optimistic update rolls back 89ms
+9 passed (9)
+      Tests  188 passed (188)
+   
