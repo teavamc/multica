@@ -1,0 +1,754 @@
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > covers every token form of every field 593ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > reads the timezone prefix the way the server does 2ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > reads a wildcard's low end the way the server does 1ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > never throws, whatever it is handed 2465ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > never structures an expression whose fields the server cannot parse 322ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > preserves a fixed-time schedule when ctrlKey+1 is pressed in the hour field 126ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > preserves a fixed-time schedule when metaKey+1 is pressed in the hour field 20ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > preserves a fixed-time schedule when altKey+1 is pressed in the hour field 17ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > never fires onChange on mount (untouched save sends no update) 32ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > keeps an embedded zone in the config, so the server still judges the pair 270ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > edits interval, window and day chips in sequence on one schedule 336ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > steps a mistyped day-of-month 0 back onto the bound it overshot 26ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > steps a mistyped day-of-month 0 back onto the bound it overshot 36ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > steps a mistyped day-of-month 40 back onto the bound it overshot 143ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > steps a mistyped day-of-month 40 back onto the bound it overshot 40ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > still wraps the day-of-month at 31 23ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > still wraps the day-of-month at 1 21ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > never structures a config the model's own domain cannot hold 375ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > hydrates structured controls from cron text 135ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > enters advanced-only mode for unrepresentable expressions and recovers 68ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > preserves the schedule's meaning through every structurable round-trip 425ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > changes the timezone of a structured schedule without touching the expression 343ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps the timezone editable in advanced-only mode and preserves raw 11ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > hands back an unrepresentable expression as it was written, minus only an extracted prefix 269ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > shows the server error inline for an invalid expression 414ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > does not accept an emptied cron expression 77ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > does not reinterpret the cron text while the user is still typing 90ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > validates the cron text on blur, not on every keystroke 391ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > commits the cron text on Enter 89ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > disables the structured controls in advanced-only mode, not just greys them 39ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > disables every schedule control when the editor is locked 46ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > still shows next runs when the editor is locked 13ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > focuses the interval when the time switches to an interval 48ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > focuses the hour when the time switches back to a fixed time 64ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > focuses the step when the interval unit switches 425ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > focuses the day box when the day pattern switches to monthly 216ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > does not steal focus on first render, even when a field is already shown 10ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > names every control, so none is announced as a bare box 246ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > labels every select trigger with its option's text, not its raw value 29ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > edits both ends of a minute-step window in place, with no minute segment 111ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > restores the interval and its window after a round trip through fixed time 95ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > reports a transport failure as an unavailable preview, not an invalid cron 18ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > types the window end two digits at a time without clamping mid-keystroke 46ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > never lets the window end fall below its start, not even mid-edit 47ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > shows the day's bounds for an all-day interval, at either unit 238ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > narrows an all-day interval by editing the bound, with nothing to click first 49ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > clears the window end to the end of the day, not onto its start 39ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > clears the window start to midnight 36ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > moves the shared firing minute when the window end's minute is edited 41ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps the firing minute across a unit round-trip with a time window 515ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps both typed digits when the window start's minute is edited 47ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > never leaves a cleared number box sitting over a stale model value 39ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > clamps an out-of-range number into the field's bounds on blur 132ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > gives the weekday selection back after a trip through another day kind 471ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > warns that short months are skipped for days 29-31, and only there 39ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > is idempotent: a second pass changes nothing 4383ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > gives the day of month back after a trip through another day kind 496ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > gives the window end back when the start stops overrunning it 87ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > takes a window typed into the cron box as the end to hold, not the old one 174ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps the window when a fixed time later than its end is carried back 148ms
+ ✓ autopilots/components/schedule-editor/cron-grammar.test.ts > cron grammar — the editor against a reference robfig parser > sends a valid expression to advanced-only for a documented reason, never by accident 859ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > holds the dragged-open window's anchor across an interval unit switch 620ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > takes an end typed right after a drag as the new end 126ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > gives the step back after a trip through the other interval unit 754ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps the structured schedule under an expression it cannot represent 107ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > closes the cron field when a blur brings the expression back into the model 45ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keeps the cron field open and focused when Enter leaves advanced-only mode 67ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > marks the previous expression's next runs as pending instead of removing the row 392ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > refreshes an expired preview per expression, not per run instant 395ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > blames the timezone, not the cron, when the server rejects the zone 24ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > does not call an unverified expression too advanced for the controls 23ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > does not call an unreadable preview too advanced for the controls 19ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > says the expression is still being checked before the server has answered 27ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > calls an accepted expression advanced even when it has no upcoming runs 17ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > surfaces a rejection whose code it does not know, with the server's reason 32ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > wraps the fixed time's hour and minute 97ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > wraps the firing minute an all-day interval carries in its window start 53ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > wraps the interval step within the unit's range 326ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > wraps the day of month 45ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > wraps the window end within the range its start leaves it 89ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > keeps an out-of-range end unreachable by typing, too 50ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > keyboard stepping wraps within each field's range > still types a two-digit end whose first digit alone is out of range 373ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix extraction > moves a typed CRON_TZ= prefix into the picker once the server accepts it 721ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > shows consumed running work separately from its off state and keeps transcript access 460ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix extraction > never promotes an expression the server rejected 394ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > confirms batch consequences and retains only failed selections for retry 396ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix as the wire form > serialises the picker's zone into the expression it validates and saves 326ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix as the wire form > draws the prefix as a fixed segment, outside the editable text 84ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix as the wire form > keeps focus in the field when the fixed segment is clicked 100ms
+ ✓ autopilots/components/schedule-editor/schedule-editor.test.tsx > ScheduleEditor > timezone prefix as the wire form > yields the fixed segment while a typed prefix awaits the verdict 110ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > loads more in bounded pages and resets paging and selection on scope changes 689ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > makes read-only rules non-selectable and surfaces inventory failures 101ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > opens the shared prompt editor from a manageable row without loading all prompts 248ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > lists the sub-issue system rule with its source and turns it off per issue 235ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > shows a system rule save failure after leaving the wakeup list 365ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > shows a disable failure after leaving the wakeup list 79ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > shows who created a rule and how often it ran this week 124ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > filters by source from the header's filter menu and resets it 621ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > shows every system rule, turned-off ones included, from the default's customized count 175ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > starts a new wakeup from the header 187ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > warns about paused rules and jumps to them 57ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > opens the create form for the picked issue 58ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > introduces wakeups when the workspace has none yet 104ms
+ ✓ autopilots/components/workspace-wakeups.test.tsx > keeps the empty list when only the current scope has no wakeups 22ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > saves a pending runbook edit ("Review only") 1136ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > saves a pending runbook edit ("") 217ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > retains the flushed runbook when retrying a failed save 303ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > includes a paste immediately before creating an autopilot 630ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > offers the project picker to a run_only autopilot 337ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > says the project also decides where runs execute 89ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > keeps a run_only autopilot's project on save instead of clearing it 511ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > keeps a create_issue autopilot's project on save 221ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > keeps fields saved elsewhere while the dialog was open 324ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > sends every field the user changed 558ms
+ ✓ autopilots/components/autopilot-dialog.project.test.tsx > AutopilotDialog project section > binds a project chosen while creating a run_only autopilot 1150ms
+ ✓ docs/components/doc-tree.panel.test.tsx > renders the shared panel title, defaults folders collapsed, and lights the open doc 454ms
+ ✓ docs/components/doc-tree.panel.test.tsx > persists collapse state across unmount/remount (space switch) 604ms
+ ✓ docs/components/doc-tree.panel.test.tsx > auto-reveals the open doc's ancestor chain once, and keeps manual collapse across remounts 248ms
+ ✓ docs/components/doc-tree.panel.test.tsx > supports ArrowRight and ArrowLeft keyboard navigation on folders 102ms
+ ✓ docs/components/doc-tree.panel.test.tsx > folder row actions are siblings of the disclosure and never fold the folder 303ms
+ ✓ docs/components/doc-tree.panel.test.tsx > marks an expanded folder with nothing in it as empty 158ms
+ ✓ docs/components/doc-tree.panel.test.tsx > right-clicking Open opens its row menu 362ms
+ ✓ docs/components/doc-tree.panel.test.tsx > right-clicking Specs opens its row menu 596ms
+ ✓ docs/components/doc-tree.panel.test.tsx > supports inline folder rename and copies shareable link from row menu 552ms
+ ✓ docs/components/doc-tree.panel.test.tsx > settings popover switches sort order, doc counts, and expand/collapse all 504ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with no schedule > says the autopilot has no schedule instead of showing a fabricated one 444ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with no schedule > restores the auto-run hint once a schedule is added 379ms
+ ✓ docs/components/doc-tree.panel.test.tsx > omits the header New button and exposes New doc / New folder menus on each section 970ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with no schedule > writes the schedule on save even when the user keeps the default 09:00 479ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with no schedule > leaves the autopilot manual when the user only edits other fields 313ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with no schedule > never patches a cron into a non-schedule trigger 380ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot that has one > shows the stored schedule, not the empty state 211ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot that has one > does not rewrite a schedule the user never changed 339ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with several triggers > edits the one schedule of an autopilot that also has a webhook 486ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog schedule section on an autopilot with several triggers > states which schedules to go and edit instead of showing the first of them 333ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog webhook section > reads the filters back and edits them in the webhook's own dialog 390ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog webhook section > leaves the filters alone when the autopilot itself is saved 223ms
+ ✓ autopilots/components/autopilot-dialog.schedule.test.tsx > AutopilotDialog webhook section > sends the reader to the trigger rows instead of editing the first of several webhooks 195ms
+ ✓ docs/components/doc-page.solo-draft.test.tsx > distinguishes solo editing from a rejected save and counts emoji once 201ms
+ ✓ docs/components/doc-page.solo-draft.test.tsx > hands text typed inside the editor's pause to the draft when the page goes away 39ms
+ ✓ docs/components/doc-page.solo-draft.test.tsx > keeps text typed inside the pause in the backup when the latest copy is loaded after a conflict 1588ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > puts the squads list in the breadcrumb and the squad in the leaf 278ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > assigns work to the squad from the header's one solid action 136ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > keeps the other page actions in the more menu 901ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > shows identity, members, instructions and recent work as sections 103ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > keeps per-member actions in the row menu 755ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > switches how members hand off and previews what they receive 91ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > states the direct mode's fixed guardrails 55ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > saves pending instructions ("Review only") over an earlier edit 150ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > saves pending instructions ("") over an earlier edit 187ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > keeps flushed instructions available for retry 182ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > edits instructions in place 183ms
+ ✓ docs/components/doc-page.solo-draft.test.tsx > says why a doc refused as too long is not saved, and saves again once it is shorter 3081ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > renames the squad in place and keeps the name when it is cleared 153ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > discards a name edit on Escape 118ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > edits the description in place: blur saves, Escape discards 257ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > keeps a description draft whose save failed so it can be retried 517ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > lists the squad's properties in the panel 91ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > gives viewers who cannot manage the squad a read-only page 189ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > drops assigning and editing on an archived squad 62ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > ignores a legacy ?tab= link 59ms
+ ✓ squads/components/squad-detail-page.test.tsx > SquadDetailPage > shows not found in the body when the squad fails to load 17ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > writes an added rule to this webhook as its whole filter list 659ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > clears the filters explicitly when the last rule is removed 274ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > edits a saved rule in place 744ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > stops a save on an incomplete rule and points at it 357ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > leaves saved filters alone when only the switch moved 363ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > sends the label alone when only the label was touched 211ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > pauses a webhook without resending its filters 160ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > has nothing to save until something changes 180ms
+ ✓ docs/components/doc-not-found.test.tsx > shows a doc that does not exist as gone, with the way back, not a Retry 184ms
+ ✓ docs/components/doc-not-found.test.tsx > removes a stale document from the cached tree after a detail 404 15ms
+ ✓ docs/components/doc-not-found.test.tsx > control: a load that failed for another reason still offers Retry 30ms
+ ✓ docs/components/doc-not-found.test.tsx > while the doc loads, shows its title from the tree in the page frame instead of a Loading line 11ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > leaves alone filters a teammate changed under the open dialog 105ms
+ ✓ autopilots/components/edit-webhook-trigger-dialog.test.tsx > EditWebhookTriggerDialog > keeps the dialog open when the write fails, with the server's reason 105ms
+ ✓ docs/components/doc-not-found.test.tsx > replaces the open editor when the doc is deleted elsewhere and keeps the unsaved text readable 101ms
+ ✓ docs/components/doc-not-found.test.tsx > a save answered with not found turns the editor into the gone state 1545ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog > opens on the schedule the row already runs, not on a default 433ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog > patches this trigger alone, carrying the zone with the expression 342ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog > keeps the dialog open when the write fails, with the server's reason 232ms
+ ✓ docs/components/doc-not-found.test.tsx > keeps the conflict backup and newer unsaved edits readable after deletion 1604ms
+ ✓ docs/components/doc-not-found.test.tsx > a gone doc without unsaved text shows no draft 10ms
+ ✓ docs/components/doc-not-found.test.tsx > the history of a doc that does not exist shows it as gone 11ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > sends the label alone when only the label was touched 392ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > pauses a schedule without resending the schedule 277ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > has nothing to save until something changes 347ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > takes no label the in-flight write could not carry 317ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > does not call a stored label with stray whitespace an edit 139ms
+ ✓ autopilots/components/edit-schedule-trigger-dialog.test.tsx > EditScheduleTriggerDialog sends only what the user changed > leaves alone a field a teammate changed under the open dialog 334ms
+ ✓ autopilots/components/autopilot-dialog.validation.test.tsx > AutopilotDialog required-field feedback > leaves the create button fully live while required fields are empty 694ms
+ ✓ autopilots/components/autopilot-dialog.validation.test.tsx > AutopilotDialog required-field feedback > names the missing title on a blocked submit instead of doing nothing 821ms
+ ✓ autopilots/components/autopilot-dialog.validation.test.tsx > AutopilotDialog required-field feedback > names the missing assignee once the title is filled, and marks the picker invalid 874ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > puts the list in the breadcrumb and runs the autopilot from the one solid action 477ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > edits the whole autopilot from the header, next to Run now 215ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > can't run a paused autopilot 159ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > keeps copy link and delete in the ⋯ menu 297ms
+ ✓ autopilots/components/autopilot-dialog.validation.test.tsx > AutopilotDialog required-field feedback > clears the assignee error and submits once an agent is picked 1129ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > pauses from the panel's status switch 115ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > lays out prompt, triggers and run history as sections 145ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > stops a running run-only run from its history row 95ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > keeps the stop button off a reader's run history 57ms
+ ✓ autopilots/components/autopilot-detail-page.test.tsx > AutopilotDetailPage > shows a reader the page without write controls 175ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > shows the workspace's issue wakeups on ?tab=wakeups instead of the list 144ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > titles the list with its scope and switches scope from the title menu 983ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > has no search, and Reset clears the filters 228ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > opens the create dialog from the header 187ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > consumes ?template once and keeps the other params 78ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > introduces autopilots with templates when there are none 187ms
+ ✓ autopilots/components/autopilots-page.test.tsx > AutopilotsPage > keeps create reachable when the list fails to load 101ms
+ ✓ docs/components/doc-tree.delete.test.tsx > role=member on Mine offers delete=true 600ms
+ ✓ docs/components/doc-tree.delete.test.tsx > role=member on By my agent offers delete=true 289ms
+ ✓ docs/components/doc-tree.delete.test.tsx > role=member on Theirs offers delete=false 176ms
+ ✓ docs/components/doc-tree.delete.test.tsx > role=admin on Theirs offers delete=true 238ms
+ ✓ docs/components/doc-tree.delete.test.tsx > role=owner on Theirs offers delete=true 549ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > titles the page with the scope and picks another scope from the title menu 732ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > lists only the squads in the current scope 44ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > has no search, and offers Reset only while a filter narrows the list 55ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > names the active filter count on the filter control, and Reset clears the filters 82ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > keeps display settings and create as icon controls on the right 113ms
+ ✓ squads/components/squads-page.test.tsx > SquadsPage header > introduces squads and offers to create the first one when there are none 94ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > reads out the next run of a live schedule 90ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > stops promising a next run once the schedule is paused 14ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > stops promising a next run while the autopilot is paused 15ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > opens the editor on the schedule this row runs 626ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > offers no schedule editor on a trigger that has no cron to edit 26ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow > offers no edit entry to a reader who cannot write 8ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow on a webhook > opens the editor on the webhook this row fires 235ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow on a webhook > says a webhook without filters accepts every event 16ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow on a webhook > reads out each filter rule with its payload condition count 22ms
+ ✓ autopilots/components/trigger-row.test.tsx > TriggerRow on a webhook > shows a reader who cannot write the filters but no edit entry 23ms
+ ✓ docs/components/doc-page.live-settle.test.tsx > keeps the editor through a refetch after its session took the prefetched answer 153ms
+ ✓ docs/components/doc-comments-panel.test.tsx > folds a discussion that is not selected to its first message and a reply count 190ms
+ ✓ docs/components/doc-comments-panel.test.tsx > opens a folded discussion from the keyboard 25ms
+ ✓ docs/components/doc-comments-panel.test.tsx > unfolds the selected discussion with its replies and a reply box that sends from inside it 77ms
+ ✓ docs/components/doc-comments-panel.test.tsx > keeps the right draft after sending a reply ("Follow-up") 46ms
+ ✓ docs/components/doc-comments-panel.test.tsx > keeps the right draft after sending a reply ("") 58ms
+ ✓ docs/components/doc-comments-panel.test.tsx > keeps the right draft after sending a reply ("First") 40ms
+ ✓ docs/components/doc-comments-panel.test.tsx > resolves the selected discussion from its header and lets go of it 36ms
+ ✓ docs/components/doc-comments-panel.test.tsx > marks a discussion whose text was edited away on the quote line 11ms
+ ✓ docs/components/doc-comments-panel.test.tsx > deletes only the viewer's own messages 30ms
+ ✓ docs/components/doc-page.live-settle.test.tsx > keeps the editor when a save updates the doc 1594ms
+ ✓ docs/components/doc-comments-panel.test.tsx > reopens a resolved discussion from its header 214ms
+ ✓ docs/components/doc-comments-panel.test.tsx > does not clip thread card shadows or focus rings with overflow: hidden at rest 33ms
+ ✓ docs/components/doc-comments-panel.test.tsx > says why a new discussion was refused, keeping what was typed 60ms
+ ✓ docs/components/doc-comments-panel.test.tsx > keeps the general message when the server fails without a reason for the writer 58ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > offers only event filters when an older backend cannot enforce payload conditions 210ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > adds a rule as an editable card and focuses its event 77ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > edits a saved rule in place and keeps its conditions 73ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > adds a condition row to the rule it was added on 129ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > shows saved values the way they have to be typed to keep their type 406ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > removes one condition and drops the key when none are left 43ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > drops the rule when remove is clicked 36ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > marks nothing until a save is attempted 27ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > marks every incomplete field after a save attempt and focuses the first 68ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > links the zh-Hans event filter docs section 35ms
+ ✓ autopilots/components/webhook-event-filter-section.test.tsx > WebhookEventFilterSection > links the zh-Hant event filter docs section 19ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > turns the sub-issue rule's default off and saves a workspace instruction 868ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > keeps the dialog and the draft open when saving fails 173ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > shows a default toggle failure after leaving the wakeup list 62ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > lists the issues that use their own setting 27ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > counts an issue that sets its own rule without leaving the page 49ms
+ ✓ autopilots/components/system-wakeup-defaults.test.tsx > shows the default read-only to members who cannot change it 97ms
+ ✓ autopilots/components/webhook-deliveries-section.test.tsx > WebhookDeliveriesSection > shows the failed field in the list and expected/actual typed values in a neutral detail section 484ms
+ ✓ autopilots/components/webhook-deliveries-section.test.tsx > WebhookDeliveriesSection > supports an older server's event-filtered reason without a condition snapshot 80ms
+ ✓ autopilots/components/webhook-deliveries-section.test.tsx > WebhookDeliveriesSection > keeps real failures in the error section 79ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > doc-tree-dnd intent resolution & reorder math > resolves folder-over-folder top/bottom edges to reorder and middle to into 2ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > doc-tree-dnd intent resolution & reorder math > refuses dropping a folder into its own descendant or a doc into its current folder 0ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > doc-tree-dnd intent resolution & reorder math > computeReorderedIds returns null on no-op and new order when moved 0ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > DocTree DnD mutations > drops a doc into another folder and expands that folder 184ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > DocTree DnD mutations > reorders sibling folders via reorderDocTree when dropped on top edge 96ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > DocTree DnD mutations > moves a nested doc to root at a specific slot when dropped on a root doc edge 87ms
+ ✓ docs/components/doc-tree.dnd.test.tsx > DocTree DnD mutations > refuses dropping a doc on its current folder or a folder on its descendant 56ms
+ ✓ docs/components/doc-title-layout.test.tsx > renders the doc title as an auto-wrapping textarea that strips pasted newlines and blurs on Enter 251ms
+ ✓ docs/components/doc-title-layout.test.tsx > truncates the doc breadcrumb segment and wraps the heading on DocHistoryPage 46ms
+ ✓ docs/components/doc-title-layout.test.tsx > constrains MoveDialog header and listbox width for long titles 75ms
+ ✓ docs/components/doc-title-layout.test.tsx > truncates long folder headers and keeps list row icons un-squished on DocsHomePage 31ms
+ ✓ docs/components/docs-home-page.test.tsx > introduces Docs on an empty workspace and creates the first doc 240ms
+ ✓ docs/components/docs-home-page.test.tsx > lists the top level once anything exists 29ms
+ ✓ docs/components/docs-home-page.test.tsx > offers to fill an empty folder instead of saying there are no docs 189ms
+ ✓ docs/components/docs-home-page.test.tsx > says a folder link is gone and leads back to Docs 34ms
+ ✓ docs/components/docs-home-page.test.tsx > explains a failed load and retries it 67ms
+ ✓ docs/components/use-doc-draft.test.tsx > keeps the last synced revision for edits carried out of a live session 23ms
+ ✓ docs/components/use-doc-draft.test.tsx > saves after the debounce while the editor stays mounted 4ms
+ ✓ docs/components/use-doc-draft.test.tsx > saves after the last edit even when the editor rerenders 4ms
+ ✓ docs/components/use-doc-draft.test.tsx > saves the last edit when navigating away during the debounce 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > keeps the debounce while typing and saves both the final title and content on exit 4ms
+ ✓ docs/components/use-doc-draft.test.tsx > includes the final update published by child editor cleanup 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > drains edits made during an in-flight save after navigation using its new revision 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > preserves the local draft on error without retrying on unmount 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > preserves the local draft on conflict without retrying on unmount 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > retains the draft if the navigation flush conflicts and preserves it when reloading 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > stops saving a doc refused as too long until the next edit 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > saves a draft shortened while a save refused as too long was in flight 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > does not flush or resurrect drafts after session cleanup 4ms
+ ✓ docs/components/use-doc-draft.test.tsx > does not repopulate another account's cache or draft from a late save response 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > does not send the old document to a different workspace on exit 1ms
+ ✓ docs/components/use-doc-draft.test.tsx > settles an in-flight save without writing the old workspace's draft into the new one 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > keeps showing the saved content while the doc prop catches up 2ms
+ ✓ docs/components/use-doc-draft.test.tsx > keeps a space typed at the end of the title after the server saves it trimmed 3ms
+ ✓ docs/components/use-doc-draft.test.tsx > sends nothing while the doc is edited live, not even on exit 1ms
+ ✓ docs/components/use-doc-draft.test.tsx > sets unsaved edits aside as a backup instead of saving them 2ms
+ ✓ docs/components/doc-page.test.tsx > refuses to start a discussion on a selection longer than the server accepts 126ms
+ ✓ docs/components/doc-page.test.tsx > shows the doc readonly until its editor does 27ms
+ ✓ docs/components/doc-page.test.tsx > shows a doc too long to format as loading lines, not its raw text 45ms
+ ✓ docs/components/doc-page.test.tsx > restores the document body scroll position when an opted-in tab remounts 43ms
+ ✓ docs/components/doc-page.test.tsx > leaves document scrolling alone without an opt-in 20ms
+ ✓ docs/components/doc-page.test.tsx > renders collaborator avatar rings as circular inline-flex wrappers without stretching 31ms
+ ✓ docs/components/doc-page.test.tsx > stays quiet in the header when live editing is connected and alone 24ms
+ ✓ docs/components/doc-page.test.tsx > still announces reconnecting and slow initial connection states in live mode 36ms
+ ✓ docs/components/doc-page.test.tsx > shows Saved and data-doc-mode=solo when editing solo 19ms
+ ✓ autopilots/components/webhook-url-field.test.tsx > WebhookUrlField > hides the token by default — the plaintext is not in the DOM 83ms
+ ✓ autopilots/components/webhook-url-field.test.tsx > WebhookUrlField > reveals the full URL when the masked value is clicked 160ms
+ ✓ autopilots/components/webhook-url-field.test.tsx > WebhookUrlField > hides again via the toggle 37ms
+ ✓ autopilots/components/webhook-url-field.test.tsx > WebhookUrlField > copies the real URL while it is still hidden 21ms
+ ✓ autopilots/components/webhook-url-field.test.tsx > WebhookUrlField > re-hides when the URL changes — a rotated token is never inherited revealed 33ms
+ ✓ docs/components/doc-thread-runs.test.tsx > stops a working run after confirmation 285ms
+ ✓ docs/components/doc-thread-runs.test.tsx > offers no Stop to a viewer who cannot see the agent 5ms
+ ✓ docs/components/doc-thread-runs.test.tsx > shows how a failed run ended, with no way to stop it 14ms
+ ✓ docs/components/doc-thread-runs.test.tsx > shows a pending retry as stoppable 13ms
+ ✓ autopilots/components/webhook-payload-preview.test.tsx > WebhookPayloadPreview > renders the envelope event in the header 61ms
+ ✓ autopilots/components/webhook-payload-preview.test.tsx > WebhookPayloadPreview > falls back gracefully when payload is not an envelope 7ms
+ ✓ autopilots/components/webhook-payload-preview.test.tsx > WebhookPayloadPreview > truncates display when the payload exceeds 4 KiB but copies full text 139ms
+ ✓ docs/components/doc-outline.test.tsx > readOutline > lists top-level H1–H3 in order and skips empty headings 72ms
+ ✓ docs/components/doc-outline.test.tsx > readOutline: hidden editor > skips an editor still mounting behind `hidden` 86ms
+ ✓ docs/components/doc-outline.test.tsx > DocOutline > marks the current heading and reports clicks 408ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses a fixed daily time 3ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses zero-padded fields 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses the weekday preset shape 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > tolerates surrounding and repeated whitespace 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads through a stray comma in the minute field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads through a stray comma in the leading comma in minute field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads through a stray comma in the hour field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads through a stray comma in the leading comma in hour field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads through a stray comma in the day-of-month field 1ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > takes a question mark in the minute field as a wildcard 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > takes a question mark in the hour field as a wildcard 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > takes a question mark in the day-of-month field as a wildcard 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > takes a question mark in the day-of-week field as a wildcard 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a question mark as the wildcard it is 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: an upper end on a star 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: an upper end on a question mark 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: a stepped wildcard range 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: the same in the minute field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: nonsense past the dash, which is never read 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: more dashes than a range may have 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: day-of-week 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a wildcard's unread upper end the way the server does: day-of-month 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > leaves a question mark that is not a range's low end alone 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the minute field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the minute, beside a stepped wildcard field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the minute, spelled with a question mark field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the minute, with an unread upper end field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the hour field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the day-of-month field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the month field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the month, with the wildcard beside a name field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a list carrying a wildcard in the day-of-week field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > leaves a wildcard list with an unparseable part alone: *,abc 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > leaves a wildcard list with an unparseable part alone: *,60 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > leaves a wildcard list with an unparseable part alone: 0 9 *,32 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > leaves a wildcard list with an unparseable part alone: 0 9 * FOO,* * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate step wider than the minute field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate step wider than the hour field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate step wider than its hour range 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate step wider than the dom field 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate range of one value 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses a degenerate three-digit step 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > keeps an hour window whose step outruns it 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > structures a degenerate step across all three dimensions 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hourly-interval 0 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hourly-interval 15 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hourly-interval 0 */2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hourly-interval 15 */3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads an hour range that spans the day as all day: 0 0-23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads an hour range that spans the day as all day: 0 0-23/3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads an hour range that spans the day as all day: 15 0-23/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads an hour range that spans the day as all day: */30 0-23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads an hour range that spans the day as all day: */30 0-23/1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hour window 0 9-21 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hour window 30 9-21 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses hour window 0 9-21/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a bare hour with a step as running to the field max: 0 9/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a bare hour with a step as running to the field max: 30 9/1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a bare hour with a step as running to the field max: 0 0/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a bare hour with a step as running to the field max: 0 ?/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > keeps a degenerate hour window as a window: 0 9-9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > keeps a degenerate hour window as a window: 0 9-9/3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > keeps a degenerate hour window as a window: 0 9-11/5 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > keeps a degenerate hour window as a window: 0 9-21/23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a degenerate stepped hour beside a minute step as a single-hour window: */5 9-9/3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a degenerate stepped hour beside a minute step as a single-hour window: */10 9-21/23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a degenerate stepped hour beside a minute step as a single-hour window: */10 9-9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses an hour step past the model's bound to the value it selects: 0 9-9/24 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses an hour step past the model's bound to the value it selects: 0 9-21/30 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > collapses an hour step past the model's bound to the value it selects: 0 */24 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a day-of-week step wider than the week: 0 9 * * */100 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a day-of-week step wider than the week: 0 9 * * 1-5/60 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a day-of-week step wider than the week: 0 9 * * MON-FRI/60 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > reads a day-of-week step wider than the week: 0 9 * * */7 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses a compound expression across all three dimensions 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval * * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval */10 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval 0/5 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval */10 9-18 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval * 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses minute-interval */15 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses monthly 30 10 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses monthly 0 9 1 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses monthly 0 9 31 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > parses monthly */10 * 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 0 to chips [0] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 6 to chips [6] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1,3,5 to chips [1,3,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 5,1,5 to chips [1,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 0-6 to chips [0,1,2,3,4,5,6] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * MON to chips [1] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * SUN to chips [0] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * SAT to chips [6] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * mon-fri to chips [1,2,3,4,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * MON,WED to chips [1,3] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * */2 to chips [0,2,4,6] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1-5/2 to chips [1,3,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1/2 to chips [1,3,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * MON/2 to chips [1,3,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * */7 to chips [0] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1,3-5 to chips [1,3,4,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1-5, to chips [1,2,3,4,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * 1,,5 to chips [1,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — structurable expressions > expands dow 0 9 * * ,1,5 to chips [1,5] 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute list → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute anchored step → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute out of range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > negative minute → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > overflowing minute → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > hour list → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > hour out of range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > hour wraparound range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute step with hour step → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > every minute with hour step → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > minute step with stepped window → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > question-mark steps in both time fields → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom list → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom step → raw preserved verbatim 1ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom zero → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom out of range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dom plus dow (cron OR semantics) → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > pinned month → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > month name → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dow out of range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > dow wraparound range → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > four fields → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > six fields (seconds cron) → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > free text → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > empty string → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > whitespace only → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > @daily descriptor → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > @every descriptor → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > L in dom → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > L in dow → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > hash nth-weekday → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — advanced-only fallback > W nearest-weekday → raw preserved verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > fixed daily time 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > weekday range collapses 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > non-consecutive days stay a list 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > mixed runs and singletons 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > flagship compound 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > hourly with minute offset 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > every N hours all day 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > hour window without step 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > minute interval with window 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > minute interval single hour 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > every minute 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > monthly fixed time 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > hourly interval on a day of the month 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > windowed hourly interval on a day of the month 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > windowed minute interval on a day of the month 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > the whole week selected stays an explicit range 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > returns raw verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > cronFields — the five-field serialization > serialises weekly with no days to Monday as a safety fallback 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 30 18 * * 1-5 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 15 * * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 */2 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 30 9-21 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9-21/2 * * 2-4 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form */10 9-18 * * 1-5 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form */15 9 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 30 10 15 * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form * * * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9 * * 1,3,5 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9 * * 0-2,4 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 */2 15 * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 30 9-21/2 15 * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form */10 9-18 1 * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9 * * 0-6 survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9-9 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 0 9-9/3 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > canonical form 59 23 * * * survives a verbatim round-trip 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 05 09 * * * re-serialises to the semantically equal 5 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0/5 * * * * re-serialises to the semantically equal */5 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > */10 */1 * * * re-serialises to the semantically equal */10 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > */10 0-23/1 * * * re-serialises to the semantically equal */10 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > */10 0-23 * * * re-serialises to the semantically equal */10 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 0-23 * * * re-serialises to the semantically equal 0 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 0-23/3 * * * re-serialises to the semantically equal 0 */3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 15 0-23/2 * * 1-5 re-serialises to the semantically equal 15 */2 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > */10 9-18/1 * * * re-serialises to the semantically equal */10 9-18 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9-21/1 * * * re-serialises to the semantically equal 0 9-21 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * 5,1,5 re-serialises to the semantically equal 0 9 * * 1,5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * MON-FRI re-serialises to the semantically equal 0 9 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * sun-sat re-serialises to the semantically equal 0 9 * * 0-6 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * 1-5, re-serialises to the semantically equal 0 9 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * 1,,5 re-serialises to the semantically equal 0 9 * * 1,5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0, 9 * * * re-serialises to the semantically equal 0 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9, * * * re-serialises to the semantically equal 0 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 15, * * re-serialises to the semantically equal 0 9 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > ,0 ,9 * * * re-serialises to the semantically equal 0 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 009 09 * * * re-serialises to the semantically equal 9 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > +30 14 * * * re-serialises to the semantically equal 30 14 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 00/05 9-18 * * * re-serialises to the semantically equal */5 9-18 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 09-021/02 * * * re-serialises to the semantically equal 0 9-21/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 015 * * re-serialises to the semantically equal 0 9 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * 001 re-serialises to the semantically equal 0 9 * * 1 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * MON-05 re-serialises to the semantically equal 0 9 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9 * * */2 re-serialises to the semantically equal 0 9 * * 0,2,4,6 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9/2 * * * re-serialises to the semantically equal 0 9-23/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 ?/2 * * * re-serialises to the semantically equal 0 */2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > 0 9-9/24 * * * re-serialises to the semantically equal 0 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * * 13ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 30 18 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 15 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 */2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 30 9-21 * * * 1ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9-21/2 * * 2-4 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 9-18 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */15 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 30 10 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for * * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 1,3,5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 0-2,4 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 */2 15 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 30 9-21/2 15 * * 1ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 9-18 1 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 0-6 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9-9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9-9/3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 59 23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 05 09 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0/5 * * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 */1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 0-23/1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 0-23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 0-23 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 0-23/3 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 15 0-23/2 * * 1-5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for */10 9-18/1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9-21/1 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 5,1,5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * MON-FRI 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * sun-sat 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 1-5, 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 1,,5 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0, 9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9, * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 15, * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for ,0 ,9 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 009 09 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for +30 14 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 00/05 9-18 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 09-021/02 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 015 * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * 001 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * MON-05 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9 * * */2 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 ?/2 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > parse ∘ toCron ∘ parse is idempotent for 0 9-9/24 * * * 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > advanced expressions round-trip verbatim 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > a config the editor can build survives cron and comes back: a window dragged shut at interval 3 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > a config the editor can build survives cron and comes back: the same window with a firing minute 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > a config the editor can build survives cron and comes back: a minute-step window one hour wide 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > a config the editor can build survives cron and comes back: a window that stops one hour short of the day 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > bidirectional invariants > a config the editor can build survives cron and comes back: an all-day interval carrying a firing minute 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > toCron — the wire expression > carries the timezone as a TZ= prefix on every serialization 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > toCron — the wire expression > round-trips through parseCron with no timezone fallback needed 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > toCron — the wire expression > never stacks a second prefix on a raw that carries its own 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > toCron — the wire expression > degrades to the bare fields when the zone could not ride in a prefix 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > extracts TZ= into the timezone and structures the rest 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > extracts CRON_TZ= the same way, and re-serialises it as TZ= 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > reads an empty zone as the UTC it loads as 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > canonicalizes the zone's spelling to the one the picker's list uses 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > extracts over an advanced-only body too, stripping the prefix from raw 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > a zone only the server knows stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > a zone nobody knows stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > a tab-ridden zone stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > prefix without a schedule stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > CRON_TZ prefix without a schedule stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > bare TZ= stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > prefix with only trailing space stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > a second prefix behind the first stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > a CRON_TZ prefix behind a TZ one stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > lowercase tz= stays verbatim in advanced mode 0ms
+ ✓ autopilots/components/schedule-editor/cron-mapping.test.ts > parseCron — timezone prefix extraction > leading space before the prefix stays verbatim in advanced mode 0ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > asks once for a doc while the answer is fresh, with its saved state 4ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > remembers a server without live editing and opens no socket to it 1ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > opens the socket early only for a server known to edit live 2ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > asks for an issue description's ticket apart from a doc with the same id 3ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > remembers live issue descriptions being off without turning docs solo 0ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > keeps answers per user: a ticket is personal 0ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > forgets an answer nobody used once it is stale, and asks again 1ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > edits a doc too long for live editing solo, without turning other docs solo 1ms
+ ✓ docs/components/doc-live-session.test.ts > prefetchDocLive > forgets a failed request so the next one retries 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > ends a synced session when its replacement ticket requires solo editing 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > shows the saved state before syncing and joins with the prefetched ticket once 4ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > waits for the first sync when there is no saved state 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > keeps a released session for the next visit, then ends it 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > leaves the doc's presence while kept, and rejoins it on the next visit 0ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > tells people editing from people who only have the doc open 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > shares one socket between docs on the same server 0ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > joins again with a fresh ticket when the server asks it to reauthenticate 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > joins again with a fresh ticket when a join is refused for a stale one, and only then 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > does not carry flushed edits into solo mode after a reset 1ms
+ ✓ docs/components/doc-live-session.test.ts > doc sessions > ends a reset session once its page lets go, and starts the next one fresh 1ms
+ ✓ docs/components/use-live-doc-title.test.tsx > saves after a pause, even while collaborators keep bumping the revision 34ms
+ ✓ docs/components/use-live-doc-title.test.tsx > saves a title typed just before leaving the page 3ms
+ ✓ docs/components/use-live-doc-title.test.tsx > saves at once when the field loses focus 3ms
+ ✓ docs/components/use-live-doc-title.test.tsx > offers a retry after a failed save 3ms
+ ✓ docs/components/use-live-doc-title.test.tsx > holds a title typed while connecting and saves it once live 3ms
+ ✓ docs/components/use-live-doc-title.test.tsx > hands a title typed while connecting to the solo draft 2ms
+ ✓ docs/components/use-doc-collab.test.ts > locateCaret > names the heading above the caret 6ms
+ ✓ docs/components/use-doc-collab.test.ts > locateCaret > names the heading the caret is in 1ms
+ ✓ docs/components/use-doc-collab.test.ts > locateCaret > says nothing above the first heading, without a caret, or for someone unknown 1ms
+ ✓ docs/components/use-doc-collab.test.ts > useDocCollab > never hands the next doc the previous doc's session 24ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 0 9 * * * → At 09:00 · Every day 4ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 30 18 * * 1-5 → At 18:30 · Mon–Fri 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 0 9 * * 1,3,5 → At 09:00 · Mon, Wed, Fri 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 15 * * * * → Every hour at :15 · Every day 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 0 */2 * * * → Every 2 hours at :00 · Every day 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 0 9-21/2 * * 2-4 → Every 2 hours · 09:00–21:00 · Tue–Thu 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 30 9-21 * * * → Every hour · 09:30–21:30 · Every day 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > */10 9-18 * * 1-5 → Every 10 minutes · 09:00–18:59 · Mon–Fri 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > * * * * * → Every minute · Every day 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > 30 10 15 * * → At 10:30 · Day 15 of the month 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > returns null for advanced-only configs 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (en) > leaves no unresolved interpolation placeholders 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (zh-Hans) > 0 9 * * * → 09:00 · 每天 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (zh-Hans) > 0 9-21/2 * * 2-4 → 每 2 小时 · 09:00–21:00 · 周二至周四 1ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (zh-Hans) > 0 9 * * 1,3,5 → 09:00 · 周一、周三、周五 0ms
+ ✓ autopilots/components/schedule-editor/describe.test.ts > describeSchedule (zh-Hans) > 30 10 15 * * → 10:30 · 每月 15 日 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 00:00–23:59 spans the day: true 2ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 00:30–23:30 spans the day: true 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 00:00–23:00 spans the day: true 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 09:00–21:00 spans the day: false 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 00:00–22:59 spans the day: false 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 01:00–23:59 spans the day: false 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > 22:00–22:00 spans the day: false 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > isFullDay > ignores the minutes at both bounds 1ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > displayWindow > passes a real window through untouched 1ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > displayWindow > renders all day as the bounds it stands for, per unit 1ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > timeAnchorOf > takes a fixed time verbatim 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > timeAnchorOf > takes the hour from the window and the minute from the model 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > timeAnchorOf > has no anchor for an all-day interval 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultAtTime > carries the anchor the current pattern can give 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultAtTime > falls back to the remembered hour with the pattern's minute 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > leaves an interval pattern alone 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > restores the remembered step, unit and window 1ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > falls back to hourly all day with no anchor 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > keeps the window when 22:00 would collapse it 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > keeps the window when 15:00 would collapse it 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > defaultEveryTime > collapses a rebased day-spanning window to all day 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > hours at :30 canonicalises the bounds 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > minutes at :30 canonicalises the bounds 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > hours at :0 canonicalises the bounds 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > raises an overrun end to the start 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > raises an overrun end to the start 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > raises an overrun end to the start 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > clampWindow > survives a unit round-trip with the firing minute intact 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > toggleDay > adds a day in ascending order 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > toggleDay > removes a day that is already selected 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > toggleDay > keeps the last remaining day 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > fixed time → interval → fixed time > returns 14:30 unchanged 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > fixed time → interval → fixed time > returns 14:30 unchanged 0ms
+ ✓ autopilots/components/schedule-editor/transitions.test.ts > fixed time → interval → fixed time > returns 00:15 unchanged 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads main 2ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads "main" 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads true 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads false 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads 42 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads "42" 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads   spaced   0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > parseConditionValue > reads {"a":1} 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > needs a path without empty segments 1ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > needs a value except for exists 1ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > types equals values as JSON scalars 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > keeps contains values as text 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > splits in values on commas 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > allows 256 path characters and rejects 257 (a) 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > allows 256 path characters and rejects 257 (界) 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > allows 256 path characters and rejects 257 (😀) 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > buildCondition > allows 100 in values and rejects 101 1ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > formatConditionValue > quotes strings and leaves booleans and numbers bare 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits main, release outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits "fix, docs", chore outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits "a\", b", c outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits a"b, c outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits "open, x outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits "", main outside quoted values 0ms
+ ✓ autopilots/components/webhook-payload-condition.test.ts > splitConditionValues > splits  , main , outside quoted values 0ms
+ ✓ autopilots/components/schedule-editor/validate.test.ts > findScheduleRejection > returns null when the server accepts the schedule 5ms
+ ✓ autopilots/components/schedule-editor/validate.test.ts > findScheduleRejection > returns the cron rejection with the parser's own words 2ms
+ ✓ autopilots/components/schedule-editor/validate.test.ts > findScheduleRejection > blames the timezone when the server rejects the zone 1ms
+ ✓ autopilots/components/schedule-editor/validate.test.ts > findScheduleRejection > falls back to invalid_cron when a 400 carries no readable code 1ms
+ ✓ autopilots/components/schedule-editor/validate.test.ts > findScheduleRejection > does not block the save on a transport or server failure 0ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > en > renders create partial-success with the server reason verbatim 3ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > en > renders update partial-success with the server reason verbatim 0ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > en > falls back to the no-reason create string when reason is null 0ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > en > falls back to the no-reason update string when reason is null 0ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > zh-Hans > renders create partial-success with the server reason verbatim 0ms
+ ✓ autopilots/components/autopilot-dialog-i18n.test.ts > autopilot dialog partial-success toast > zh-Hans > renders update partial-success with the server reason verbatim 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes "main" as main 1ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes false as false 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes 42 as 42 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes "false" as "false" 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes "" as "" 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes "42" as "42" 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > conditionValueToText > writes "\"quoted\"" as "\"quoted\"" 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > draftsFromEventFilters → resolveEventFilterDrafts > round-trips every saved shape unchanged 1ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > resolveEventFilterDrafts > reports a rule without an event instead of dropping it 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > resolveEventFilterDrafts > reports each incomplete condition field 0ms
+ ✓ autopilots/components/webhook-event-filter-draft.test.ts > resolveEventFilterDrafts > resolves no rules to an empty list, which accepts every event 0ms
+ ✓ docs/components/doc-comment-anchors.test.ts > locateDocAnchor > finds the quote again after the text around it moved 2ms
+ ✓ docs/components/doc-comment-anchors.test.ts > locateDocAnchor > picks the occurrence whose context matches when the quote repeats 0ms
+ ✓ docs/components/doc-comment-anchors.test.ts > locateDocAnchor > reports a quote that was edited away 0ms
+ ✓ docs/components/doc-comment-anchors.test.ts > captureDocAnchor and docAnchorRange > round-trips a selection across blocks into a range over the same text 11ms
+ ✓ docs/components/doc-comment-anchors.test.ts > docAnchorTooLong > accepts a quote up to the server's limit and refuses one past it 0ms
+ ✓ docs/components/doc-comment-anchors.test.ts > docAnchorTooLong > counts characters the way the server does, not UTF-16 units 0ms
+ ✓ docs/components/doc-comment-anchors.test.ts > groupDocThreads > keeps discussions in order with their replies, dropping orphan replies 0ms
+ ✓ docs/components/doc-thread-runs.test.ts > docThreadRuns > shows each agent's latest run on the discussion while it works or after it failed 2ms
+ ✓ docs/components/doc-thread-runs.test.ts > docThreadRuns > keeps a working run visible when a follow-up queues behind it 0ms
+ ✓ docs/components/doc-thread-runs.test.ts > docThreadRuns > keeps a retry waiting for the runtime visible, in place of the failure it retries 0ms
+ ✓ docs/components/doc-thread-runs.test.ts > docThreadRuns > drops a failure once a newer run of the same agent finished 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowToastKind > shows success only for explicit start statuses 1ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowToastKind > warns on a skipped (admission-blocked) run 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowToastKind > errors on a failed run 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowToastKind > errors on an unknown/future status instead of claiming success 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowBlockedKey > maps each known reason_code to its localized message key 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowBlockedKey > maps runtime_access_denied to its dedicated key (PUCK-89) 0ms
+ ✓ autopilots/components/run-now-toast.test.ts > runNowBlockedKey > degrades an unknown or absent code to the generic message 0ms
+ ✓ docs/components/doc-tree.test.ts > folderAndDescendants > collects a folder and every folder beneath it 2ms
+ ✓ docs/components/doc-tree.test.ts > canDropInto > moves a doc anywhere but where it already is 0ms
+ ✓ docs/components/doc-tree.test.ts > canDropInto > never moves a folder into itself or beneath itself 0ms

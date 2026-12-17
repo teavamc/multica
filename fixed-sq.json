@@ -1,0 +1,12 @@
+{
+  "variant": "fixed",
+  "k": "sq",
+  "before": "Original instructions",
+  "live": "Review only. Wait for approval before publishing.",
+  "ms": 22,
+  "disabled": false,
+  "status": 200,
+  "payload": "Review only. Wait for approval before publishing.",
+  "db": "Review only. Wait for approval before publishing.",
+  "reopened": true
+}

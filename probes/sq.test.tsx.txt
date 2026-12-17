@@ -1,0 +1,224 @@
+import type React from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { screen, fireEvent, act, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { Issue, Squad, SquadMember, SquadMemberStatus } from "@multica/core/types";
+import { renderWithI18n } from "../../test/i18n";
+import { NavigationProvider, type NavigationAdapter } from "../../navigation";
+import { SquadDetailPage } from "./squad-detail-page";
+
+type QueryResult = { data?: unknown; isError?: boolean; isPending?: boolean };
+
+const mocks = vi.hoisted(() => ({
+  queries: {} as Record<string, QueryResult>,
+  userId: "creator",
+  openModal: vi.fn(),
+  copyText: vi.fn(),
+  api: {
+    updateSquad: vi.fn(),
+    deleteSquad: vi.fn(),
+    removeSquadMember: vi.fn(),
+  },
+}));
+
+vi.mock("@tanstack/react-query", () => ({
+  useQuery: (options: { queryKey?: readonly unknown[] }) => ({
+    isError: false,
+    isPending: false,
+    refetch: vi.fn(),
+    ...mocks.queries[(options.queryKey ?? []).join("/")],
+  }),
+  useQueryClient: () => ({ invalidateQueries: vi.fn(), setQueryData: vi.fn() }),
+  useMutation: ({ mutationFn }: { mutationFn: (input?: unknown) => Promise<unknown> }) => ({
+    mutate: (input?: unknown) => void mutationFn(input),
+    mutateAsync: (input?: unknown) => mutationFn(input),
+    isPending: false,
+  }),
+}));
+vi.mock("@multica/core/workspace/queries", () => ({
+  agentListOptions: () => ({ queryKey: ["agents"] }),
+  memberListOptions: () => ({ queryKey: ["members"] }),
+  squadMemberStatusOptions: () => ({ queryKey: ["member-status"] }),
+  squadBriefsOptions: () => ({ queryKey: ["briefs"] }),
+  workspaceKeys: { squads: () => ["squads"], squadBriefs: () => ["briefs"] },
+}));
+vi.mock("@multica/core/api", () => ({ api: mocks.api }));
+vi.mock("@multica/core/auth", () => ({
+  useAuthStore: (select: (s: { user: { id: string } }) => unknown) => select({ user: { id: mocks.userId } }),
+}));
+vi.mock("@multica/core/hooks", () => ({ useWorkspaceId: () => "ws-1" }));
+vi.mock("@multica/core/paths", () => ({useWorkspaceSlug:()=>"studio",
+  issueRouteRef: (issue: { id: string; identifier?: string | null }) => issue.identifier || issue.id,
+  useCurrentWorkspace: () => ({ id: "ws-1", slug: "acme" }),
+  useWorkspacePaths: () => ({
+    squads: () => "/acme/squads",
+    newAgent: () => "/acme/agents/new",
+    agentDetail: (id: string) => `/acme/agents/${id}`,
+    issueDetail: (id: string) => `/acme/issues/${id}`,
+  }),
+}));
+vi.mock("@multica/core/modals", () => ({
+  useModalStore: { getState: () => ({ open: mocks.openModal }) },
+}));
+vi.mock("@multica/core/issue-statuses/hooks", () => ({
+  useIssueStatuses: () => ({ categoryOf: () => "started", colorOf: () => undefined, iconOf: () => undefined }),
+}));
+vi.mock("../../issues/utils/status-label", () => ({
+  useStatusLabel: () => (status: string) => (status === "in_progress" ? "In Progress" : status),
+}));
+vi.mock("../../issues/components/status-icon", () => ({ StatusIcon: () => null }));
+vi.mock("../../common/actor-avatar", () => ({ ActorAvatar: () => null }));
+vi.mock("../../common/avatar-upload-control", () => ({
+  AvatarUploadControl: () => <span data-testid="avatar-upload" />,
+}));
+vi.mock("../../editor/readonly-content", () => ({
+  ReadonlyContent: ({ content }: { content: string }) => <div>{content}</div>,
+}));
+vi.mock("../../editor/title-editor", () => ({
+  TitleEditor: ({
+    defaultValue,
+    placeholder,
+    onBlur,
+  }: {
+    defaultValue?: string;
+    placeholder?: string;
+    onBlur?: (value: string) => void;
+  }) => (
+    <input
+      aria-label={placeholder}
+      defaultValue={defaultValue}
+      onBlur={(event) => onBlur?.(event.target.value)}
+    />
+  ),
+}));
+vi.mock("@multica/ui/lib/clipboard", () => ({ copyText: mocks.copyText }));
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+
+// jsdom gives every element a zero-size rect, so a live resize handle claims
+// every pointerdown on the page and no menu could open.
+vi.mock("react-resizable-panels", () => ({
+  useDefaultLayout: () => ({ defaultLayout: undefined, onLayoutChanged: vi.fn() }),
+  usePanelRef: () => ({
+    current: { isCollapsed: () => false, expand: vi.fn(), collapse: vi.fn() },
+  }),
+}));
+vi.mock("@multica/ui/components/ui/resizable", () => ({
+  ResizablePanelGroup: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  ResizablePanel: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  ResizableHandle: () => null,
+}));
+
+const SQUAD: Squad = {
+  id: "sq-1",
+  workspace_id: "ws-1",
+  name: "Strike Team",
+  description: "Ships the risky stuff",
+  instructions: "Start with a failing test.",
+  avatar_url: null,
+  leader_id: "agent-lead",
+  creator_id: "creator",
+  created_at: "2026-10-01T00:00:00Z",
+  updated_at: "2026-10-02T00:00:00Z",
+  archived_at: null,
+  archived_by: null,
+};
+
+function member(id: string, type: "agent" | "member", role = ""): SquadMember {
+  return { id: `m-${id}`, squad_id: "sq-1", member_type: type, member_id: id, role, created_at: SQUAD.created_at };
+}
+
+const MEMBERS = [member("agent-lead", "agent", "Coordinator"), member("agent-2", "agent"), member("creator", "member")];
+
+const STATUSES: SquadMemberStatus[] = [
+  {
+    member_type: "agent",
+    member_id: "agent-2",
+    status: "working",
+    active_issues: [
+      { issue_id: "i-1", identifier: "ARIE-2", title: "Fix login", issue_status: "in_progress" },
+    ],
+    last_active_at: null,
+  } as SquadMemberStatus,
+];
+
+const ISSUE = {
+  id: "i-1",
+  identifier: "ARIE-2",
+  title: "Fix login",
+  status: "in_progress",
+  updated_at: "2026-10-02T00:00:00Z",
+} as Issue;
+
+function seed(squad: Squad | undefined = SQUAD, extra: Record<string, QueryResult> = {}) {
+  mocks.queries = {
+    "squads/sq-1": { data: squad },
+    "squads/sq-1/members": { data: MEMBERS },
+    "member-status": { data: { members: STATUSES } },
+    "squads/sq-1/recent-issues": { data: { issues: [ISSUE], total: 1 } },
+    briefs: {
+      data: {
+        handoff_mode: "leader",
+        briefs: [
+          { member_type: "agent", member_id: "agent-lead", is_leader: true, brief: "## Squad Operating Protocol" },
+          { member_type: "agent", member_id: "agent-2", is_leader: false, brief: "## Squad Member Brief\nYou are Kappa" },
+        ],
+      },
+    },
+    agents: {
+      data: [
+        { id: "agent-lead", name: "Lambda", archived_at: null },
+        { id: "agent-2", name: "Kappa", archived_at: null },
+      ],
+    },
+    members: {
+      data: [
+        { user_id: "creator", name: "Jiayuan", role: "member" },
+        { user_id: "viewer", name: "Viewer", role: "member" },
+      ],
+    },
+    ...extra,
+  };
+}
+
+function renderPage(search = "") {
+  const adapter: NavigationAdapter = {
+    push: vi.fn(),
+    replace: vi.fn(),
+    back: vi.fn(),
+    pathname: "/acme/squads/sq-1",
+    searchParams: new URLSearchParams(search),
+    hash: "",
+    getShareableUrl: (path) => `https://multica.test${path}`,
+  };
+  renderWithI18n(
+    <NavigationProvider value={adapter}>
+      <SquadDetailPage />
+    </NavigationProvider>,
+  );
+  return adapter;
+}
+
+function section(name: string) {
+  return screen.getByRole("heading", { level: 2, name }).closest("section") as HTMLElement;
+}
+
+beforeEach(() => {
+  seed();
+  mocks.userId = "creator";
+  mocks.openModal.mockReset();
+  mocks.copyText.mockReset().mockResolvedValue(true);
+  mocks.api.updateSquad.mockReset().mockResolvedValue(SQUAD);
+  mocks.api.deleteSquad.mockReset().mockResolvedValue(undefined);
+  mocks.api.removeSquadMember.mockReset().mockResolvedValue(undefined);
+});
+
+describe("squad",()=>{it.each(Array(3).fill([0,75,200,400,-1,-2]).flat())("save %i",async (delay)=>{
+  renderPage();fireEvent.click(within(section("Instructions")).getByRole("button",{name:"Edit"}));
+  const ed=await waitFor(()=>{const x=(document.querySelector(".ProseMirror") as any)?.editor;expect(x).toBeTruthy();return x});
+  act(()=>{ed.commands.setContent(delay===-1?"":delay===-2?"Baseline":"Review")});
+  await act(async()=>{await new Promise(r=>setTimeout(r,420))});
+  act(()=>{ed.commands.setContent("Review only")});
+  if(delay>0)await act(async()=>{await new Promise(r=>setTimeout(r,delay))});
+  console.log("LIVE",ed.getText())
+  fireEvent.click(screen.getByRole("button",{name:"Save"}));await waitFor(()=>expect(mocks.api.updateSquad).toHaveBeenCalled());console.log("RESULT",delay,JSON.stringify(mocks.api.updateSquad.mock.calls[0][1]));
+  })});

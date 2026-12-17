@@ -1,0 +1,12 @@
+{
+  "variant": "fixed",
+  "k": "doc",
+  "before": "",
+  "live": "I will also review the examples.",
+  "status": 201,
+  "payload": "I can check the links.",
+  "db": "I can check the links.",
+  "draft": "I will also review the examples.",
+  "afterExplicitSend": "I can check the links. | I will also review the examples.",
+  "reopened": true
+}

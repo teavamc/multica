@@ -1,0 +1,91 @@
+variant,component,case,round,live_text,request_text,draft_after_response,matches_expected
+main,squads,0 ms,1,Review only,Review,n/a,False
+main,autopilots,0 ms,1,Review only,Review,n/a,False
+main,squads,75 ms,1,Review only,Review,n/a,False
+main,autopilots,75 ms,1,Review only,Review,n/a,False
+main,squads,200 ms,1,Review only,Review only,n/a,True
+main,autopilots,200 ms,1,Review only,Review,n/a,False
+main,squads,400 ms,1,Review only,Review only,n/a,True
+main,autopilots,400 ms,1,Review only,Review only,n/a,True
+main,squads,after clear,1,Review only,,n/a,False
+main,autopilots,after clear,1,Review only,<null>,n/a,False
+main,squads,after Baseline,1,Review only,Baseline,n/a,False
+main,autopilots,after original,1,Review only,<omitted>,n/a,False
+main,squads,0 ms,2,Review only,Review,n/a,False
+main,autopilots,0 ms,2,Review only,Review,n/a,False
+main,squads,75 ms,2,Review only,Review,n/a,False
+main,autopilots,75 ms,2,Review only,Review,n/a,False
+main,squads,200 ms,2,Review only,Review only,n/a,True
+main,autopilots,200 ms,2,Review only,Review,n/a,False
+main,squads,400 ms,2,Review only,Review only,n/a,True
+main,autopilots,400 ms,2,Review only,Review only,n/a,True
+main,squads,after clear,2,Review only,,n/a,False
+main,autopilots,after clear,2,Review only,<null>,n/a,False
+main,squads,after Baseline,2,Review only,Baseline,n/a,False
+main,autopilots,after original,2,Review only,<omitted>,n/a,False
+main,squads,0 ms,3,Review only,Review,n/a,False
+main,autopilots,0 ms,3,Review only,Review,n/a,False
+main,squads,75 ms,3,Review only,Review,n/a,False
+main,autopilots,75 ms,3,Review only,Review,n/a,False
+main,squads,200 ms,3,Review only,Review only,n/a,True
+main,autopilots,200 ms,3,Review only,Review,n/a,False
+main,squads,400 ms,3,Review only,Review only,n/a,True
+main,squads,after clear,3,Review only,,n/a,False
+main,autopilots,400 ms,3,Review only,Review only,n/a,True
+main,squads,after Baseline,3,Review only,Baseline,n/a,False
+main,autopilots,after clear,3,Review only,<null>,n/a,False
+main,autopilots,after original,3,Review only,<omitted>,n/a,False
+main,docs,success,1,First and second,First,,False
+main,docs,failure,1,First and second,First,First and second,True
+main,docs,control,1,First,First,,True
+main,docs,success,2,First and second,First,,False
+main,docs,failure,2,First and second,First,First and second,True
+main,docs,control,2,First,First,,True
+main,docs,success,3,First and second,First,,False
+main,docs,failure,3,First and second,First,First and second,True
+main,docs,control,3,First,First,,True
+fixed,squads,0 ms,1,Review only,Review only,n/a,True
+fixed,autopilots,0 ms,1,Review only,Review only,n/a,True
+fixed,autopilots,75 ms,1,Review only,Review only,n/a,True
+fixed,squads,75 ms,1,Review only,Review only,n/a,True
+fixed,autopilots,200 ms,1,Review only,Review only,n/a,True
+fixed,squads,200 ms,1,Review only,Review only,n/a,True
+fixed,autopilots,400 ms,1,Review only,Review only,n/a,True
+fixed,squads,400 ms,1,Review only,Review only,n/a,True
+fixed,squads,after clear,1,Review only,Review only,n/a,True
+fixed,autopilots,after clear,1,Review only,Review only,n/a,True
+fixed,autopilots,after original,1,Review only,Review only,n/a,True
+fixed,squads,after Baseline,1,Review only,Review only,n/a,True
+fixed,squads,0 ms,2,Review only,Review only,n/a,True
+fixed,autopilots,0 ms,2,Review only,Review only,n/a,True
+fixed,squads,75 ms,2,Review only,Review only,n/a,True
+fixed,autopilots,75 ms,2,Review only,Review only,n/a,True
+fixed,squads,200 ms,2,Review only,Review only,n/a,True
+fixed,autopilots,200 ms,2,Review only,Review only,n/a,True
+fixed,squads,400 ms,2,Review only,Review only,n/a,True
+fixed,autopilots,400 ms,2,Review only,Review only,n/a,True
+fixed,squads,after clear,2,Review only,Review only,n/a,True
+fixed,autopilots,after clear,2,Review only,Review only,n/a,True
+fixed,squads,after Baseline,2,Review only,Review only,n/a,True
+fixed,autopilots,after original,2,Review only,Review only,n/a,True
+fixed,squads,0 ms,3,Review only,Review only,n/a,True
+fixed,autopilots,0 ms,3,Review only,Review only,n/a,True
+fixed,squads,75 ms,3,Review only,Review only,n/a,True
+fixed,autopilots,75 ms,3,Review only,Review only,n/a,True
+fixed,squads,200 ms,3,Review only,Review only,n/a,True
+fixed,autopilots,200 ms,3,Review only,Review only,n/a,True
+fixed,squads,400 ms,3,Review only,Review only,n/a,True
+fixed,autopilots,400 ms,3,Review only,Review only,n/a,True
+fixed,squads,after clear,3,Review only,Review only,n/a,True
+fixed,autopilots,after clear,3,Review only,Review only,n/a,True
+fixed,squads,after Baseline,3,Review only,Review only,n/a,True
+fixed,autopilots,after original,3,Review only,Review only,n/a,True
+fixed,docs,success,1,First and second,First,First and second,True
+fixed,docs,failure,1,First and second,First,First and second,True
+fixed,docs,control,1,First,First,,True
+fixed,docs,success,2,First and second,First,First and second,True
+fixed,docs,failure,2,First and second,First,First and second,True
+fixed,docs,control,2,First,First,,True
+fixed,docs,success,3,First and second,First,First and second,True
+fixed,docs,failure,3,First and second,First,First and second,True
+fixed,docs,control,3,First,First,,True

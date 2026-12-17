@@ -1,0 +1,15 @@
+{
+  "variant": "retry",
+  "k": "sq",
+  "before": "Original instructions",
+  "live": "Review only. Wait for approval before publishing.",
+  "ms": 90,
+  "disabled": false,
+  "status": 503,
+  "payload": "Review only. Wait for approval before publishing.",
+  "db": "Original instructions",
+  "retryStatus": 200,
+  "retryPayload": "Review only. Wait for approval before publishing.",
+  "retryDB": "Review only. Wait for approval before publishing.",
+  "reopened": true
+}

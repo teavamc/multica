@@ -1,0 +1,102 @@
+import { forwardRef, useImperativeHandle, useState } from "react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { I18nProvider } from "@multica/core/i18n/react";
+import { ApiError } from "@multica/core/api";
+import type { DocComment } from "@multica/core/types";
+import { DocCommentsPanel, groupDocThreads } from "./doc-comments-panel";
+import enDocs from "../../locales/en/docs.json";
+
+const { createMock, resolveMock, removeMock, toastError } = vi.hoisted(() => ({
+  createMock: vi.fn(),
+  resolveMock: vi.fn(),
+  removeMock: vi.fn(),
+  toastError: vi.fn(),
+}));
+
+vi.mock("sonner", () => ({ toast: { error: toastError } }));
+
+vi.mock("@multica/core/docs", async (orig) => ({...await orig(),
+  docTaskRunsOptions: (_ws: string, docId: string) => ({ queryKey: ["doc-runs", docId], queryFn: async () => [] }),
+  useCreateDocComment: () => ({ mutateAsync: createMock, isPending: false }),
+  useSetDocCommentResolved: () => ({ mutateAsync: resolveMock, isPending: false }),
+  useDeleteDocComment: () => ({ mutateAsync: removeMock, isPending: false }),
+}));
+vi.mock("@multica/core/hooks", async (original) => ({
+  ...await original<object>(), useWorkspaceId: () => "ws-1",
+}));
+vi.mock("@multica/core/auth", async (orig) => ({...await orig(),
+  useAuthStore: (select: (s: { user: { id: string } }) => unknown) => select({ user: { id: "me" } }),
+}));
+vi.mock("@multica/core/appearance", async (orig) => ({...await orig(), useReducedMotion: () => true }));
+vi.mock("@multica/core/workspace/hooks", async (orig) => ({...await orig(),
+  useActorName: () => ({ getActorName: (_type: string, id: string) => (id === "me" ? "Jiayuan" : "Lambda") }),
+}));
+vi.mock("../../common/actor-avatar", () => ({ ActorAvatar: () => null }));
+vi.mock("../../common/shortcut-keycaps", () => ({ ShortcutKeycaps: () => null, ActionShortcutKeycaps: () => null }));
+vi.mock("../../issues/components/composer-frame", () => ({ QUIET_SEND_CLASS: "" }));
+vi.mock("./doc-thread-runs", () => ({ docThreadRuns: () => [], DocThreadRun: () => null }));
+vi.mock("../../editor", async()=>({
+    ContentEditor:(await import("../../editor/content-editor")).ContentEditor,
+    ReadonlyContent:({content}:any)=><div>{content}</div>
+  }))
+  afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
+
+const QUOTE = "Migrations must rehearse";
+
+function comment(id: string, extra: Partial<DocComment> = {}): DocComment {
+  return {
+    id, docId: "d1", parentId: null, authorType: "member", authorId: "me", content: `body of ${id}`,
+    anchorQuote: QUOTE, anchorPrefix: "", anchorSuffix: "",
+    resolvedAt: null, resolvedByType: null, resolvedById: null,
+    createdAt: "2026-11-25T09:00:00Z", updatedAt: "2026-11-25T09:00:00Z", ...extra,
+  };
+}
+
+const discussion = (rootExtra: Partial<DocComment> = {}) =>
+  groupDocThreads([
+    comment("c1", rootExtra),
+    comment("c2", { parentId: "c1", authorType: "agent", authorId: "agent-1" }),
+  ]);
+
+function mount(props: Partial<Parameters<typeof DocCommentsPanel>[0]> = {}) {
+  const handlers = { onActivate: vi.fn(), onDeactivate: vi.fn(), onDraftDone: vi.fn(), onClose: vi.fn() };
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={qc}>
+      <I18nProvider locale="en" resources={{ en: { docs: enDocs } }}>
+        <DocCommentsPanel
+          docId="d1"
+          threads={discussion()}
+          missing={new Set()}
+          activeId={null}
+          draft={null}
+          {...handlers}
+          {...props}
+        />
+      </I18nProvider>
+    </QueryClientProvider>,
+  );
+  return handlers;
+}
+
+
+it.each(Array(3).fill(["success","failure","control"]).flat())("late reply %s",async(mode)=>{
+ let resolve,reject
+ createMock.mockReturnValueOnce(new Promise((yes,no)=>{resolve=yes;reject=no}))
+ mount({activeId:"c1"})
+ const ed=await waitFor(()=>{const x=(document.querySelector(".ProseMirror") as any)?.editor;expect(x).toBeTruthy();return x});
+ act(()=>{ed.commands.setContent("First")})
+ const btn=screen.getByRole("button",{name:"Reply"})
+ await waitFor(()=>expect(btn.disabled).toBe(false))
+ fireEvent.click(btn)
+ if(mode!=="control")act(()=>{ed.commands.setContent("First and second")})
+ await act(async()=>{await new Promise(r=>setTimeout(r,200))})
+ const before=ed.getText()
+  await act(async()=>{if(mode==="failure")reject(new Error("offline"));else resolve(comment("c3"))})
+ console.log("RESULT",mode,createMock.mock.calls.at(-1)[0].content,JSON.stringify(before),JSON.stringify(ed.getText()))
+})
