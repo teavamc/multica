@@ -1,0 +1,5 @@
+variant,local_time,header_x,grid_x,review_x,publish_x,feedback_x
+main,23:59:59,872,872,872,908,1016
+main,00:00:01,872,872,872,908,1016
+fixed,23:59:59,872,872,872,908,1016
+fixed,00:00:01,908,908,872,908,1016
