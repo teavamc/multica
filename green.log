@@ -1,0 +1,62 @@
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.12s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.07s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.05s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.05s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.05s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.12s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+--- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.11s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+PASS
+ok  	github.com/multica-ai/multica/server/internal/scheduler	2.171s

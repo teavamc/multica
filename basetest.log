@@ -1,0 +1,63 @@
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed
+    rollup_batch_test.go:163: first_moved=6 pending=4 final_old=10 final_new=10 stale_tokens=10045 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.38s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.08s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour (0.05s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed
+    rollup_batch_test.go:163: first_moved=6 pending=4 final_old=10 final_new=10 stale_tokens=10045 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.62s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.24s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours (0.13s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour (0.07s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours
+    rollup_batch_test.go:163: first_moved=6 pending=14 final_old=0 final_new=20 stale_tokens=0 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed
+    rollup_batch_test.go:163: first_moved=6 pending=4 final_old=10 final_new=10 stale_tokens=10045 total=20190
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback
+    rollup_batch_test.go:163: first_moved=6 pending=0 final_old=14 final_new=6 stale_tokens=14091 total=20190
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.37s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.06s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/6_days_23_hours (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/7_days_1_hour (0.07s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/mixed (0.06s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/rollback (0.06s)
+FAIL
+FAIL	github.com/multica-ai/multica/server/internal/scheduler	1.426s
+FAIL

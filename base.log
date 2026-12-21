@@ -1,0 +1,38 @@
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: one tick removed 20 queued hours but moved 6, want at most 6 removed
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.61s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.47s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.13s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: one tick removed 20 queued hours but moved 6, want at most 6 removed
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.13s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.07s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.06s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: one tick removed 20 queued hours but moved 6, want at most 6 removed
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.16s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.08s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.08s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: one tick removed 20 queued hours but moved 6, want at most 6 removed
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.12s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.07s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour
+=== RUN   TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days
+    rollup_batch_test.go:163: one tick removed 20 queued hours but moved 6, want at most 6 removed
+--- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog (0.12s)
+    --- PASS: TestRollupTaskUsageHourlyBoundsQueuedBacklog/1_hour (0.07s)
+    --- FAIL: TestRollupTaskUsageHourlyBoundsQueuedBacklog/8_days (0.05s)
+FAIL
+FAIL	github.com/multica-ai/multica/server/internal/scheduler	1.186s
+FAIL
