@@ -1,0 +1,5 @@
+    dashboard_test.go:2011: unexpected dashboard bucket: {Date:{Time:2026-01-05 00:00:00 +0000 UTC InfinityModifier:finite Valid:true} Provider:mixedcase Model:midnight-<fixture> InputTokens:14 OutputTokens:0 CacheReadTokens:0 CacheWriteTokens:0 CostUsdTicks:7 UncostedInputTokens:6 UncostedOutputTokens:0 UncostedCacheReadTokens:0 UncostedCacheWriteTokens:0 TaskCount:3}
+    dashboard_test.go:2015: got 1 dashboard dates, want two
+    dashboard_test.go:2022: runtime days = [{Date:{Time:2026-01-05 00:00:00 +0000 UTC InfinityModifier:finite Valid:true} Provider:mixedcase Model:midnight-<fixture> InputTokens:14 OutputTokens:0 CacheReadTokens:0 CacheWriteTokens:0 CostUsdTicks:7 UncostedInputTokens:6 UncostedOutputTokens:0 UncostedCacheReadTokens:0 UncostedCacheWriteTokens:0}]
+    dashboard_test.go:2044: agent=14 squad=14, want 15 each
+--- FAIL: TestUsageAcrossFractionalMidnight (0.05s)

@@ -1,0 +1,64 @@
+UTC ws before 0 4320000 4320000 30
+execution_ms [0.73, 0.576, 0.596, 0.582, 0.61, 0.572, 0.533] median 0.582
+UTC ws after 0 4320000 4320000 30
+execution_ms [0.748, 0.903, 0.768, 0.845, 0.771, 0.735, 0.786] median 0.771
+UTC rt before 0 4320000 4320000 30
+execution_ms [0.907, 0.905, 0.964, 0.907, 0.909, 0.904, 0.904] median 0.907
+UTC rt after 0 4320000 4320000 30
+execution_ms [1.118, 1.101, 1.134, 1.127, 1.103, 1.113, 1.164] median 1.118
+cutoff UTC ws before 60|6000|0
+cutoff UTC ws after 60|6000|0
+cutoff UTC rt before 60|6000|0
+cutoff UTC rt after 60|6000|0
+Asia/Shanghai ws before 0 4368000 4368000 31
+Asia/Shanghai ws after 0 4368000 4368000 31
+Asia/Shanghai rt before 0 4368000 4368000 31
+Asia/Shanghai rt after 0 4368000 4368000 31
+cutoff Asia/Shanghai ws before 60|6000|0
+cutoff Asia/Shanghai ws after 60|6000|0
+cutoff Asia/Shanghai rt before 60|6000|0
+cutoff Asia/Shanghai rt after 60|6000|0
+America/New_York ws before 0 4434000 4434000 31
+America/New_York ws after 0 4434000 4434000 31
+America/New_York rt before 0 4434000 4434000 31
+America/New_York rt after 0 4434000 4434000 31
+cutoff America/New_York ws before 60|6000|0
+cutoff America/New_York ws after 60|6000|0
+cutoff America/New_York rt before 60|6000|0
+cutoff America/New_York rt after 60|6000|0
+Asia/Kolkata ws before 1 4353000 4350000 31
+Asia/Kolkata ws after 0 4353000 4353000 31
+Asia/Kolkata rt before 1 4353000 4350000 31
+Asia/Kolkata rt after 0 4353000 4353000 31
+cutoff Asia/Kolkata ws before 30|3000|0
+cutoff Asia/Kolkata ws after 60|6000|0
+cutoff Asia/Kolkata rt before 30|3000|0
+cutoff Asia/Kolkata rt after 60|6000|0
+Asia/Kathmandu ws before 1 4354500 4350000 31
+execution_ms [1.22, 1.26, 1.224, 1.215, 1.238, 1.25, 1.253] median 1.238
+Asia/Kathmandu ws after 0 4354500 4354500 31
+execution_ms [18.917, 19.801, 20.378, 17.699, 19.006, 22.317, 19.683] median 19.683
+Asia/Kathmandu rt before 1 4354500 4350000 31
+execution_ms [0.655, 0.694, 0.643, 0.665, 0.657, 0.638, 0.659] median 0.657
+Asia/Kathmandu rt after 0 4354500 4354500 31
+execution_ms [18.498, 18.087, 19.882, 19.412, 19.676, 17.178, 17.35] median 18.498
+cutoff Asia/Kathmandu ws before 15|1500|0
+cutoff Asia/Kathmandu ws after 60|6000|0
+cutoff Asia/Kathmandu rt before 15|1500|0
+cutoff Asia/Kathmandu rt after 60|6000|0
+Australia/Eucla ws before 1 4372500 4368000 31
+Australia/Eucla ws after 0 4372500 4372500 31
+Australia/Eucla rt before 1 4372500 4368000 31
+Australia/Eucla rt after 0 4372500 4372500 31
+cutoff Australia/Eucla ws before 15|1500|0
+cutoff Australia/Eucla ws after 60|6000|0
+cutoff Australia/Eucla rt before 15|1500|0
+cutoff Australia/Eucla rt after 60|6000|0
+America/St_Johns ws before 1 4443000 4440000 31
+America/St_Johns ws after 0 4443000 4443000 31
+America/St_Johns rt before 1 4443000 4440000 31
+America/St_Johns rt after 0 4443000 4443000 31
+cutoff America/St_Johns ws before 30|3000|0
+cutoff America/St_Johns ws after 60|6000|0
+cutoff America/St_Johns rt before 30|3000|0
+cutoff America/St_Johns rt after 60|6000|0
