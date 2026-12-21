@@ -1,0 +1,51 @@
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.10s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.05s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.02s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.05s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.03s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.03s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.03s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.17s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.14s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+    chat_wakeup_test.go:896: stale failure after reschedule: status=failed reason=dispatch_failed events=1
+--- FAIL: TestChatWakeupDispatchFailureAfterDecision (0.02s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/unchanged (0.01s)
+    --- FAIL: TestChatWakeupDispatchFailureAfterDecision/reschedule (0.01s)
+    --- PASS: TestChatWakeupDispatchFailureAfterDecision/cancel (0.01s)
+FAIL	github.com/multica-ai/multica/server/internal/service	0.545s
