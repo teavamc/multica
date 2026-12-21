@@ -1,0 +1,13 @@
+=== RUN   TestMinuteOracle
+    oracle_test.go:48: Australia/Lord_Howe 2026-04-05 mismatched series 0/144
+    oracle_test.go:48: Australia/Lord_Howe 2026-10-04 mismatched series 0/144
+    oracle_test.go:48: Pacific/Chatham 2026-04-05 mismatched series 0/144
+    oracle_test.go:48: Pacific/Chatham 2026-09-27 mismatched series 0/144
+    oracle_test.go:48: America/New_York 2026-03-08 mismatched series 0/144
+    oracle_test.go:48: America/New_York 2026-11-01 mismatched series 0/144
+    oracle_test.go:48: Asia/Kathmandu 2026-04-05 mismatched series 0/144
+    oracle_test.go:48: UTC 2026-04-05 mismatched series 0/144
+    oracle_test.go:51: mismatched series 0/1152
+--- PASS: TestMinuteOracle (0.07s)
+PASS
+ok  	command-line-arguments	0.069s

@@ -1,0 +1,12 @@
+--- PASS: TestWildcardCronAcrossOffsetChanges (0.00s)
+--- PASS: TestNextOccurrencesUTCEnumeratesInTimezone (0.00s)
+--- PASS: TestNextOccurrencesUTCEmptyWindow (0.00s)
+--- PASS: TestNextOccurrencesUTCExclusiveAfter (0.00s)
+--- PASS: TestNextOccurrencesUTCNeverFiringCron (0.00s)
+--- PASS: TestNextOccurrencesUTCInvalidInputs (0.00s)
+--- PASS: TestNextOccurrenceAfterUTCIgnoresWallClock (0.00s)
+--- PASS: TestNextOccurrenceAdvancesPastFiredSlot (0.00s)
+--- PASS: TestParseCronScheduleTimezonePrefix (0.00s)
+--- PASS: TestCronFiresOnHourOrHalfHour (0.00s)
+--- PASS: TestNextOccurrencesUTCAcrossDaylightSaving (0.00s)
+ok  	github.com/multica-ai/multica/server/internal/service	1.167s

@@ -1,0 +1,51 @@
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+    wildcard_dispatch_test.go:40: plans [] want 2026-10-03 16:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/rollback
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 15:30:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/gap_edge
+    wildcard_dispatch_test.go:40: plans [] want 2026-09-26 14:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/repeat
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 14:15:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- FAIL: TestWildcardDispatchWindow (0.05s)
+    --- FAIL: TestWildcardDispatchWindow/advance (0.01s)
+    --- FAIL: TestWildcardDispatchWindow/rollback (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/gap_edge (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/repeat (0.03s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.02s)
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+    wildcard_dispatch_test.go:40: plans [] want 2026-10-03 16:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/rollback
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 15:30:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/gap_edge
+    wildcard_dispatch_test.go:40: plans [] want 2026-09-26 14:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/repeat
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 14:15:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- FAIL: TestWildcardDispatchWindow (0.04s)
+    --- FAIL: TestWildcardDispatchWindow/advance (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/rollback (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/gap_edge (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/repeat (0.02s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.01s)
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+    wildcard_dispatch_test.go:40: plans [] want 2026-10-03 16:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/rollback
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 15:30:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/gap_edge
+    wildcard_dispatch_test.go:40: plans [] want 2026-09-26 14:00:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/repeat
+    wildcard_dispatch_test.go:40: plans [] want 2026-04-04 14:15:00 +0000 UTC err <nil>
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- FAIL: TestWildcardDispatchWindow (0.04s)
+    --- FAIL: TestWildcardDispatchWindow/advance (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/rollback (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/gap_edge (0.00s)
+    --- FAIL: TestWildcardDispatchWindow/repeat (0.03s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.01s)
+FAIL
+FAIL	github.com/multica-ai/multica/server/cmd/server	0.260s
+FAIL

@@ -1,0 +1,98 @@
+=== RUN   TestWildcardCronAcrossOffsetChanges
+=== RUN   TestWildcardCronAcrossOffsetChanges/leap_year_beyond_the_transition_table
+=== RUN   TestWildcardCronAcrossOffsetChanges/five-minute_dispatch_window
+    cron_test.go:49: preview [2026-10-03 16:30:00 +0000 UTC], due count 0, want [2026-10-03T16:00Z]
+=== RUN   TestWildcardCronAcrossOffsetChanges/second_03:00_stays_after_the_cursor
+    cron_test.go:49: preview [2026-04-04 13:15:00 +0000 UTC 2026-04-04 13:30:00 +0000 UTC], due count 1024, want [2026-04-04T14:15Z 2026-04-04T14:30Z]
+=== RUN   TestWildcardCronAcrossOffsetChanges/half-hour_advance
+    cron_test.go:49: preview [2026-10-03 21:30:00 +0000 UTC 2026-10-03 21:45:00 +0000 UTC 2026-10-04 21:00:00 +0000 UTC 2026-10-04 21:15:00 +0000 UTC], due count 2, want [2026-10-03T21:00Z 2026-10-03T21:15Z 2026-10-03T21:30Z 2026-10-03T21:45Z]
+=== RUN   TestWildcardCronAcrossOffsetChanges/half-hour_rollback
+    cron_test.go:49: preview [2026-04-04 17:30:00 +0000 UTC 2026-04-04 19:30:00 +0000 UTC], due count 1, want [2026-04-04T15:30Z 2026-04-04T17:30Z]
+=== RUN   TestWildcardCronAcrossOffsetChanges/first_real_minute
+    cron_test.go:49: preview [2026-09-27 13:15:00 +0000 UTC], due count 0, want [2026-09-26T14:00Z]
+=== RUN   TestWildcardCronAcrossOffsetChanges/both_copies_of_repeated_minutes
+=== RUN   TestWildcardCronAcrossOffsetChanges/no_catch-up_in_a_gap
+--- FAIL: TestWildcardCronAcrossOffsetChanges (0.03s)
+    --- PASS: TestWildcardCronAcrossOffsetChanges/leap_year_beyond_the_transition_table (0.00s)
+    --- FAIL: TestWildcardCronAcrossOffsetChanges/five-minute_dispatch_window (0.00s)
+    --- FAIL: TestWildcardCronAcrossOffsetChanges/second_03:00_stays_after_the_cursor (0.02s)
+    --- FAIL: TestWildcardCronAcrossOffsetChanges/half-hour_advance (0.00s)
+    --- FAIL: TestWildcardCronAcrossOffsetChanges/half-hour_rollback (0.00s)
+    --- FAIL: TestWildcardCronAcrossOffsetChanges/first_real_minute (0.00s)
+    --- PASS: TestWildcardCronAcrossOffsetChanges/both_copies_of_repeated_minutes (0.00s)
+    --- PASS: TestWildcardCronAcrossOffsetChanges/no_catch-up_in_a_gap (0.00s)
+=== RUN   TestNextOccurrencesUTCEnumeratesInTimezone
+--- PASS: TestNextOccurrencesUTCEnumeratesInTimezone (0.00s)
+=== RUN   TestNextOccurrencesUTCEmptyWindow
+--- PASS: TestNextOccurrencesUTCEmptyWindow (0.00s)
+=== RUN   TestNextOccurrencesUTCExclusiveAfter
+--- PASS: TestNextOccurrencesUTCExclusiveAfter (0.00s)
+=== RUN   TestNextOccurrencesUTCNeverFiringCron
+--- PASS: TestNextOccurrencesUTCNeverFiringCron (0.00s)
+=== RUN   TestNextOccurrencesUTCInvalidInputs
+=== RUN   TestNextOccurrencesUTCInvalidInputs/bad_cron
+=== RUN   TestNextOccurrencesUTCInvalidInputs/bad_timezone
+--- PASS: TestNextOccurrencesUTCInvalidInputs (0.00s)
+    --- PASS: TestNextOccurrencesUTCInvalidInputs/bad_cron (0.00s)
+    --- PASS: TestNextOccurrencesUTCInvalidInputs/bad_timezone (0.00s)
+=== RUN   TestNextOccurrenceAfterUTCIgnoresWallClock
+--- PASS: TestNextOccurrenceAfterUTCIgnoresWallClock (0.00s)
+=== RUN   TestNextOccurrenceAdvancesPastFiredSlot
+--- PASS: TestNextOccurrenceAdvancesPastFiredSlot (0.00s)
+=== RUN   TestParseCronScheduleTimezonePrefix
+=== RUN   TestParseCronScheduleTimezonePrefix/prefix_without_a_schedule_errors_instead_of_panicking
+=== RUN   TestParseCronScheduleTimezonePrefix/embedded_timezone_overrides_the_timezone_argument
+=== RUN   TestParseCronScheduleTimezonePrefix/prefix_and_column_are_equivalent_spellings
+=== RUN   TestParseCronScheduleTimezonePrefix/prefix_detection_is_exact
+--- PASS: TestParseCronScheduleTimezonePrefix (0.00s)
+    --- PASS: TestParseCronScheduleTimezonePrefix/prefix_without_a_schedule_errors_instead_of_panicking (0.00s)
+    --- PASS: TestParseCronScheduleTimezonePrefix/embedded_timezone_overrides_the_timezone_argument (0.00s)
+    --- PASS: TestParseCronScheduleTimezonePrefix/prefix_and_column_are_equivalent_spellings (0.00s)
+    --- PASS: TestParseCronScheduleTimezonePrefix/prefix_detection_is_exact (0.00s)
+=== RUN   TestCronFiresOnHourOrHalfHour
+--- PASS: TestCronFiresOnHourOrHalfHour (0.00s)
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/daily_slot_in_the_repeated_hour_fires_once
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/repeated_hour_in_Europe_fires_once
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/daily_slot_in_the_skipped_hour_fires_at_the_change
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/skipped_hour_in_Europe_fires_at_the_change
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/slot_after_the_skipped_hour_is_not_doubled
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/hourly_keeps_every_real_hour_when_clocks_go_back
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/stepped_minutes_follow_elapsed_time_in_the_repeated_hour
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/45-minute_offset_zone_fires_each_wall_time_once
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/prefix_zone_drives_the_DST_handling
+=== RUN   TestNextOccurrencesUTCAcrossDaylightSaving/UTC_prefix_ignores_the_column_zone's_DST
+--- PASS: TestNextOccurrencesUTCAcrossDaylightSaving (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/daily_slot_in_the_repeated_hour_fires_once (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/repeated_hour_in_Europe_fires_once (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/daily_slot_in_the_skipped_hour_fires_at_the_change (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/skipped_hour_in_Europe_fires_at_the_change (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/slot_after_the_skipped_hour_is_not_doubled (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/hourly_keeps_every_real_hour_when_clocks_go_back (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/stepped_minutes_follow_elapsed_time_in_the_repeated_hour (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/45-minute_offset_zone_fires_each_wall_time_once (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/prefix_zone_drives_the_DST_handling (0.00s)
+    --- PASS: TestNextOccurrencesUTCAcrossDaylightSaving/UTC_prefix_ignores_the_column_zone's_DST (0.00s)
+=== RUN   TestFixedCronKeepsValidSlotOnTransitionDate
+=== RUN   TestFixedCronKeepsValidSlotOnTransitionDate/Lord_Howe_spring
+=== RUN   TestFixedCronKeepsValidSlotOnTransitionDate/Lord_Howe_autumn
+=== RUN   TestFixedCronKeepsValidSlotOnTransitionDate/Chatham_first_valid_time
+--- PASS: TestFixedCronKeepsValidSlotOnTransitionDate (0.00s)
+    --- PASS: TestFixedCronKeepsValidSlotOnTransitionDate/Lord_Howe_spring (0.00s)
+    --- PASS: TestFixedCronKeepsValidSlotOnTransitionDate/Lord_Howe_autumn (0.00s)
+    --- PASS: TestFixedCronKeepsValidSlotOnTransitionDate/Chatham_first_valid_time (0.00s)
+=== RUN   TestFixedCronSearchHorizonStartsAtNextSecond
+--- PASS: TestFixedCronSearchHorizonStartsAtNextSecond (0.00s)
+=== RUN   TestFixedCronCrossesLeapYearZoneBoundsEnd
+=== RUN   TestFixedCronCrossesLeapYearZoneBoundsEnd/December_31_match
+=== RUN   TestFixedCronCrossesLeapYearZoneBoundsEnd/next_year_match
+=== RUN   TestFixedCronCrossesLeapYearZoneBoundsEnd/offset_zone
+=== RUN   TestFixedCronCrossesLeapYearZoneBoundsEnd/inside_the_day
+--- PASS: TestFixedCronCrossesLeapYearZoneBoundsEnd (0.00s)
+    --- PASS: TestFixedCronCrossesLeapYearZoneBoundsEnd/December_31_match (0.00s)
+    --- PASS: TestFixedCronCrossesLeapYearZoneBoundsEnd/next_year_match (0.00s)
+    --- PASS: TestFixedCronCrossesLeapYearZoneBoundsEnd/offset_zone (0.00s)
+    --- PASS: TestFixedCronCrossesLeapYearZoneBoundsEnd/inside_the_day (0.00s)
+FAIL
+FAIL	command-line-arguments	0.067s
+FAIL

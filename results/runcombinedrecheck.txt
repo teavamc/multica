@@ -1,0 +1,38 @@
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+=== RUN   TestWildcardDispatchWindow/rollback
+=== RUN   TestWildcardDispatchWindow/gap_edge
+=== RUN   TestWildcardDispatchWindow/repeat
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- PASS: TestWildcardDispatchWindow (0.06s)
+    --- PASS: TestWildcardDispatchWindow/advance (0.02s)
+    --- PASS: TestWildcardDispatchWindow/rollback (0.01s)
+    --- PASS: TestWildcardDispatchWindow/gap_edge (0.01s)
+    --- PASS: TestWildcardDispatchWindow/repeat (0.01s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.01s)
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+=== RUN   TestWildcardDispatchWindow/rollback
+=== RUN   TestWildcardDispatchWindow/gap_edge
+=== RUN   TestWildcardDispatchWindow/repeat
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- PASS: TestWildcardDispatchWindow (0.05s)
+    --- PASS: TestWildcardDispatchWindow/advance (0.02s)
+    --- PASS: TestWildcardDispatchWindow/rollback (0.01s)
+    --- PASS: TestWildcardDispatchWindow/gap_edge (0.01s)
+    --- PASS: TestWildcardDispatchWindow/repeat (0.01s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.01s)
+=== RUN   TestWildcardDispatchWindow
+=== RUN   TestWildcardDispatchWindow/advance
+=== RUN   TestWildcardDispatchWindow/rollback
+=== RUN   TestWildcardDispatchWindow/gap_edge
+=== RUN   TestWildcardDispatchWindow/repeat
+=== RUN   TestWildcardDispatchWindow/ordinary
+--- PASS: TestWildcardDispatchWindow (0.04s)
+    --- PASS: TestWildcardDispatchWindow/advance (0.01s)
+    --- PASS: TestWildcardDispatchWindow/rollback (0.01s)
+    --- PASS: TestWildcardDispatchWindow/gap_edge (0.01s)
+    --- PASS: TestWildcardDispatchWindow/repeat (0.01s)
+    --- PASS: TestWildcardDispatchWindow/ordinary (0.01s)
+PASS
+ok  	github.com/multica-ai/multica/server/cmd/server	1.261s
