@@ -690,6 +690,7 @@
   "transcript": {
     "loading_full_transcript": "トランスクリプト全体を読み込み中...",
     "load_failed": "トランスクリプトを読み込めませんでした。",
+"refresh_failed": "トランスクリプトを更新できませんでした。表示中の内容は最新ではない可能性があります。",
     "dialog_title": "エージェント実行トランスクリプト",
     "status_running": "実行中",
     "status_completed": "完了",

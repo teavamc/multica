@@ -40,7 +40,9 @@ type taskMessagesWindow struct {
 // direction=desc.
 func parseTaskMessagesQuery(r *http.Request) (taskMessagesQuery, error) {
 	query := r.URL.Query()
-	rawSince := strings.TrimSpace(query.Get("since"))
+	// Keep the legacy parser byte-for-byte: an empty `since` means absent,
+	// while whitespace is not trimmed and fails Atoi like it always did.
+	rawSince := query.Get("since")
 	if !query.Has("limit") && !query.Has("direction") {
 		if rawSince == "" {
 			return taskMessagesQuery{}, nil

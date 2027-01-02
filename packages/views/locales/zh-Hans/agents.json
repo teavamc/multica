@@ -833,6 +833,7 @@
   "transcript": {
     "loading_full_transcript": "正在加载完整记录...",
     "load_failed": "无法加载完整记录。",
+"refresh_failed": "无法刷新完整记录。显示的内容可能不是最新的。",
     "dialog_title": "智能体执行记录",
     "status_running": "进行中",
     "status_completed": "已完成",

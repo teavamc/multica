@@ -833,6 +833,7 @@
   "transcript": {
     "loading_full_transcript": "正在載入完整記錄...",
     "load_failed": "無法載入完整記錄。",
+"refresh_failed": "無法重新整理完整記錄。顯示的內容可能不是最新的。",
     "dialog_title": "AI 代理執行記錄",
     "status_running": "進行中",
     "status_completed": "已完成",

@@ -75,6 +75,7 @@ func TestParseTaskMessagesQuery(t *testing.T) {
 	}{
 		{name: "legacy full read"},
 		{name: "legacy since", query: "?since=5", since: 5},
+		{name: "legacy empty since is absent", query: "?since="},
 		{name: "oldest window", query: "?limit=10&direction=asc", window: true, limit: 10},
 		{name: "newest window", query: "?limit=10&direction=desc", window: true, limit: 10, newest: true},
 		{name: "direction only defaults limit", query: "?direction=desc", window: true, limit: 50, newest: true},
@@ -83,6 +84,8 @@ func TestParseTaskMessagesQuery(t *testing.T) {
 		{name: "rejects since with limit", query: "?since=1&limit=5", wantErr: true},
 		{name: "rejects since with direction", query: "?since=1&direction=asc", wantErr: true},
 		{name: "rejects invalid since", query: "?since=abc", wantErr: true},
+		{name: "rejects whitespace since", query: "?since=%20", wantErr: true},
+		{name: "rejects whitespace since with limit", query: "?since=%20&limit=5", wantErr: true},
 		{name: "rejects zero limit", query: "?limit=0", wantErr: true},
 		{name: "rejects negative limit", query: "?limit=-1", wantErr: true},
 		{name: "rejects non-numeric limit", query: "?limit=abc", wantErr: true},
@@ -258,7 +261,7 @@ func TestTaskMessagesWindowValidationKeepsLegacyRoutes(t *testing.T) {
 		"?limit=0", "?limit=-1", "?limit=abc", "?limit=",
 		"?direction=up", "?direction=",
 		"?since=1&limit=5", "?since=1&direction=desc",
-		"?since=abc",
+		"?since=abc", "?since=%20",
 	} {
 		testutil.Call(t, testHandler.ListTaskMessagesByUser, taskMessagesWindowRequest(t, taskID, query)).Want(http.StatusBadRequest)
 	}

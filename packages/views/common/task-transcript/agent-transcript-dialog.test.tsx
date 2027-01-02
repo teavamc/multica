@@ -55,12 +55,14 @@ vi.mock("react-virtuoso", () => ({
     data,
     itemContent,
     computeItemKey,
+    firstItemIndex,
   }: {
     data: TimelineItem[];
     itemContent: (i: number, item: TimelineItem) => ReactNode;
     computeItemKey: (i: number, item: TimelineItem) => number;
+    firstItemIndex?: number;
   }) => (
-    <div>
+    <div data-testid="virtuoso" data-first-item-index={firstItemIndex}>
       {data.map((item, i) => (
         <div key={computeItemKey(i, item)}>{itemContent(i, item)}</div>
       ))}
@@ -295,6 +297,7 @@ function renderDialog(
     onTranscriptPurged?: () => void;
     transcriptComplete?: boolean;
     transcriptLoadFailed?: boolean;
+    transcriptStale?: boolean;
     onRetryTranscript?: () => void;
     steers?: readonly DeliveredSteer[];
   } = {},
@@ -311,6 +314,7 @@ function renderDialog(
       onTranscriptPurged={options.onTranscriptPurged}
       transcriptComplete={options.transcriptComplete}
       transcriptLoadFailed={options.transcriptLoadFailed}
+      transcriptStale={options.transcriptStale}
       onRetryTranscript={options.onRetryTranscript}
     />,
     { locale: options.locale },
@@ -437,6 +441,22 @@ function codeBlock(text: string) {
     });
     expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load the transcript.");
     expect(screen.queryByText("No execution data recorded.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("marks the cached transcript as out of date when a refresh fails", () => {
+    const onRetry = vi.fn();
+    renderDialog(items, {
+      transcriptComplete: false,
+      transcriptLoadFailed: true,
+      transcriptStale: true,
+      onRetryTranscript: onRetry,
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Couldn't refresh the transcript. The content shown may be out of date.",
+    );
+    expect(screen.getByText(/steps so far/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
@@ -1921,5 +1941,123 @@ describe("steering replies in the full log", () => {
       expect(node.getAttribute("data-phase"), sortDirection).toBe("settled");
       view.unmount();
     }
+  });
+});
+
+describe("transcript reading position and boundary groups", () => {
+  const callItem = (seq: number, tool = "Bash"): TimelineItem =>
+    tool === "Read"
+      ? { seq, type: "tool_use", tool, input: { file_path: `/${seq}.ts` } }
+      : { seq, type: "tool_use", tool, input: { command: `echo ${seq}` } };
+
+  function renderSequence(
+    initialItems: TimelineItem[],
+    options: { isLive?: boolean; sort?: "chronological" | "newest_first" } = {},
+  ) {
+    useTranscriptViewStore.setState({ sortDirection: options.sort ?? "chronological" });
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    });
+    const task = options.isLive ? liveTask : baseTask;
+    const renderItems = (dialogItems: TimelineItem[], transcriptComplete = true) => (
+      <QueryClientProvider client={client}>
+        <AgentTranscriptDialog
+          open
+          onOpenChange={vi.fn()}
+          task={task}
+          items={dialogItems}
+          steers={[]}
+          agentName="Codex"
+          isLive={options.isLive}
+          transcriptComplete={transcriptComplete}
+        />
+      </QueryClientProvider>
+    );
+    const view = renderWithI18n(renderItems(initialItems));
+    return {
+      ...view,
+      rerenderItems: (nextItems: TimelineItem[], transcriptComplete = true) =>
+        view.rerender(renderItems(nextItems, transcriptComplete)),
+    };
+  }
+
+  it("keeps firstItemIndex and the top row fixed when a chronological full transcript appends newer rows", () => {
+    const windowItems = [1, 2, 3].map((seq) => callItem(seq));
+    const fullItems = [1, 2, 3, 4, 5, 6].map((seq) => callItem(seq));
+    const { rerenderItems } = renderSequence(windowItems);
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute("data-first-item-index", "0");
+    const topRow = screen.getAllByRole("button", { name: /echo / })[0]!.textContent;
+    expect(topRow).toContain("echo 1");
+    rerenderItems(fullItems);
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute("data-first-item-index", "0");
+    expect(screen.getAllByRole("button", { name: /echo / })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: /echo / })[0]!.textContent).toBe(topRow);
+  });
+
+  it("keeps firstItemIndex and the top row fixed when a newest-first full transcript appends older rows below the window", () => {
+    const windowItems = [4, 5, 6].map((seq) => callItem(seq));
+    const fullItems = [1, 2, 3, 4, 5, 6].map((seq) => callItem(seq));
+    const { rerenderItems } = renderSequence(
+      windowItems,
+      { sort: "newest_first" },
+    );
+    const initialIndex = 1_000_000 - windowItems.length;
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute(
+      "data-first-item-index",
+      String(initialIndex),
+    );
+    const topRow = screen.getAllByRole("button", { name: /echo / })[0]!.textContent;
+    expect(topRow).toContain("echo 6");
+    rerenderItems(fullItems);
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute(
+      "data-first-item-index",
+      String(initialIndex),
+    );
+    expect(screen.getAllByRole("button", { name: /echo / })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: /echo / })[0]!.textContent).toBe(topRow);
+  });
+
+  it("decreases firstItemIndex when a live newest-first run prepends a new row", () => {
+    const first = [callItem(1)];
+    const second = [callItem(1), callItem(2)];
+    const { rerenderItems } = renderSequence(first, {
+      isLive: true,
+      sort: "newest_first",
+    });
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute(
+      "data-first-item-index",
+      String(1_000_000 - 1),
+    );
+    rerenderItems(second);
+    expect(screen.getByTestId("virtuoso")).toHaveAttribute(
+      "data-first-item-index",
+      String(1_000_000 - 2),
+    );
+    expect(screen.getAllByRole("button", { name: /echo / })[0]!.textContent).toContain("echo 2");
+  });
+
+  it("keeps the group holding the selected step expanded when the full transcript grows it across the boundary", () => {
+    const partial: TimelineItem[] = [
+      callItem(1, "Read"),
+      { seq: 2, type: "tool_result", tool: "Read", output: "a" },
+      callItem(3, "Read"),
+      { seq: 4, type: "tool_result", tool: "Read", output: "b" },
+    ];
+    const full: TimelineItem[] = [
+      ...partial,
+      callItem(5, "Read"),
+      { seq: 6, type: "tool_result", tool: "Read", output: "c" },
+    ];
+    const { rerenderItems } = renderSequence(partial);
+    fireEvent.click(screen.getByRole("button", { name: /^Read.*\/3\.ts/ }));
+    expect(screen.getByRole("region", { name: "Read" })).toHaveTextContent("b");
+
+    // The full transcript turns the two visible Read calls into a three-call
+    // group; the selected step must stay visible inside it.
+    rerenderItems(full);
+    const group = screen.getByRole("button", { name: /\/1\.ts.*3 calls/ });
+    expect(group).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("/5.ts")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Read" })).toHaveTextContent("b");
   });
 });

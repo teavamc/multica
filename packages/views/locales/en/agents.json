@@ -859,6 +859,7 @@
   "transcript": {
     "loading_full_transcript": "Loading full transcript...",
     "load_failed": "Couldn't load the transcript.",
+"refresh_failed": "Couldn't refresh the transcript. The content shown may be out of date.",
     "dialog_title": "Agent execution transcript",
     "status_running": "Running",
     "status_completed": "Completed",

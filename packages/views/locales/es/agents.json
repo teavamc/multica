@@ -834,6 +834,7 @@
   "transcript": {
     "loading_full_transcript": "Cargando la transcripción completa...",
     "load_failed": "No se pudo cargar la transcripción.",
+"refresh_failed": "No se pudo actualizar la transcripción. El contenido mostrado podría estar desactualizado.",
     "dialog_title": "Transcripción de ejecución del agente",
     "status_running": "En ejecución",
     "status_completed": "Completada",

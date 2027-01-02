@@ -206,6 +206,8 @@ interface AgentTranscriptDialogProps {
   transcriptComplete?: boolean;
   /** Whether loading the rest of the transcript failed; shows a retry. */
   transcriptLoadFailed?: boolean;
+  /** Whether the failure left cached content on screen that may be outdated. */
+  transcriptStale?: boolean;
   onRetryTranscript?: () => void;
 }
 
@@ -241,6 +243,9 @@ function formatStepDuration(ms: number): string {
 
 /** Characters in the narrowest offset, "+00:00". */
 const MIN_OFFSET_CHARS = 6;
+
+/** Headroom for rows prepended to a newest-first list (Virtuoso firstItemIndex). */
+const NEWEST_FIRST_INDEX_BASE = 1_000_000;
 
 /** Offset from the run's start, which is what a step's position means. */
 function formatOffset(ms: number): string {
@@ -424,6 +429,7 @@ export function AgentTranscriptDialog({
   onTranscriptPurged,
   transcriptComplete = true,
   transcriptLoadFailed = false,
+  transcriptStale = false,
   onRetryTranscript,
 }: AgentTranscriptDialogProps) {
   const { t } = useT("agents");
@@ -437,7 +443,9 @@ export function AgentTranscriptDialog({
   const [localPurge, setLocalPurge] = useState<{ taskId: string; at: string; by: string } | null>(null);
   const isComplete = transcriptComplete;
   const incompleteLabel = transcriptLoadFailed
-    ? t(($) => $.transcript.load_failed)
+    ? transcriptStale
+      ? t(($) => $.transcript.refresh_failed)
+      : t(($) => $.transcript.load_failed)
     : t(($) => $.transcript.loading_full_transcript);
   const purge = task.transcript_purged_at
     ? { at: task.transcript_purged_at, by: task.transcript_purged_by ?? "" }
@@ -452,6 +460,7 @@ export function AgentTranscriptDialog({
   const formatText = useTraceIssueLabels(wsId, task.issue_id, items, open);
   const [selectedSeq, setSelectedSeq] = useState<number | null>(null);
   const [expandedGroups, setExpandedGroups] = useState<Set<number>>(() => new Set());
+  const selectedGroupRef = useRef<{ seq: number; groupSeq: number | null } | null>(null);
   const [query, setQuery] = useState("");
   const [liveNowMs, setLiveNowMs] = useState<number>(() => Date.now());
   const [copied, showCopied] = useCopyFeedback();
@@ -655,6 +664,32 @@ export function AgentTranscriptDialog({
     [rows, sortDirection],
   );
 
+  // When the full transcript regroups rows at the window boundary, a step the
+  // reader had selected can move inside a group row that did not exist (or had
+  // a different leading seq) before. Expand that group once so its inline
+  // details stay visible, while still letting the reader collapse it later.
+  useEffect(() => {
+    if (selectedSeq === null) {
+      selectedGroupRef.current = null;
+      return;
+    }
+    const parent = rows.find(
+      (row): row is TraceGroupRow =>
+        row.kind === "group" && row.steps.some((step) => step.seq === selectedSeq),
+    );
+    const groupSeq = parent?.seq ?? null;
+    const previous = selectedGroupRef.current;
+    selectedGroupRef.current = { seq: selectedSeq, groupSeq };
+    if (groupSeq === null) return;
+    if (previous?.seq === selectedSeq && previous.groupSeq === groupSeq) return;
+    setExpandedGroups((prev) => {
+      if (prev.has(groupSeq)) return prev;
+      const next = new Set(prev);
+      next.add(groupSeq);
+      return next;
+    });
+  }, [rows, selectedSeq]);
+
   const runStart = task.started_at ?? task.dispatched_at ?? steps[0]?.startedAt;
   const runStartMs = timeMs(runStart);
   const lastStamp = useMemo(() => {
@@ -718,9 +753,51 @@ export function AgentTranscriptDialog({
     return summary ? `${toolName} · ${summary}` : toolName;
   }, [slowestMatch, summaryLabels, t]);
 
-  const firstItemIndex =
-    sortDirection === "newest_first" ? 1_000_000 - displayRows.length : 0;
   const listEpoch = `${task.id}:${sortDirection}:${activeFilterKeys.join(",")}:${trimmedQuery}`;
+  const firstRowKey =
+    sortDirection === "newest_first" && displayRows.length > 0
+      ? transcriptRowKey(displayRows[0]!)
+      : null;
+  const listIndexAnchorRef = useRef<{
+    epoch: string;
+    firstItemIndex: number;
+    leadKey: string | null;
+  }>({
+    epoch: listEpoch,
+    firstItemIndex: NEWEST_FIRST_INDEX_BASE,
+    leadKey: null,
+  });
+  // Virtuoso needs firstItemIndex to shrink only when rows are prepended
+  // above the current viewport. In terminal newest-first mode the full fetch
+  // appends older rows below the window, so keeping the index stable preserves
+  // the reader's place; a live newest-first run really does prepend new rows.
+  let firstItemIndex = 0;
+  if (sortDirection === "newest_first") {
+    const anchor = listIndexAnchorRef.current;
+    if (anchor.epoch !== listEpoch) {
+      anchor.epoch = listEpoch;
+      anchor.firstItemIndex = NEWEST_FIRST_INDEX_BASE;
+      anchor.leadKey = null;
+    }
+    if (anchor.leadKey === null) {
+      if (displayRows.length > 0) {
+        anchor.firstItemIndex = Math.max(
+          1,
+          anchor.firstItemIndex - displayRows.length,
+        );
+        anchor.leadKey = firstRowKey;
+      }
+    } else if (firstRowKey !== null && firstRowKey !== anchor.leadKey) {
+      const previousLeadIndex = displayRows.findIndex(
+        (row) => transcriptRowKey(row) === anchor.leadKey,
+      );
+      if (previousLeadIndex > 0) {
+        anchor.firstItemIndex = Math.max(1, anchor.firstItemIndex - previousLeadIndex);
+      }
+      anchor.leadKey = firstRowKey;
+    }
+    firstItemIndex = anchor.firstItemIndex;
+  }
   const [chronoAtBottom, setChronoAtBottom] = useState(true);
   const chronoFollowCallback = useCallback(
     (atBottom: boolean) => (atBottom ? "auto" : false),

@@ -66,6 +66,38 @@ interface TranscriptButtonProps {
   headerSlot?: React.ReactNode;
 }
 
+type TranscriptWindowDirection = "asc" | "desc";
+type TranscriptWindowData = { messages: TaskMessagePayload[]; truncated: boolean };
+
+/**
+ * Pick the query direction to start from. A complete (untruncated) window is
+ * the whole transcript, so whichever direction cached it can serve both sort
+ * orders without another request.
+ */
+function initialWindowDirection(
+  queryClient: ReturnType<typeof useQueryClient>,
+  taskId: string,
+  preferred: TranscriptWindowDirection,
+): TranscriptWindowDirection {
+  const preferredWindow = queryClient.getQueryData<TranscriptWindowData>(
+    chatKeys.taskTranscriptWindow(taskId, preferred),
+  );
+  if (preferredWindow && !preferredWindow.truncated) return preferred;
+  const other: TranscriptWindowDirection = preferred === "asc" ? "desc" : "asc";
+  const otherWindow = queryClient.getQueryData<TranscriptWindowData>(
+    chatKeys.taskTranscriptWindow(taskId, other),
+  );
+  if (otherWindow && !otherWindow.truncated) return other;
+  // A cached full transcript also serves both orders. Pair it with whichever
+  // window exists so a remount does not start a window request for the other
+  // direction.
+  if (queryClient.getQueryData(chatKeys.taskTranscriptFull(taskId)) !== undefined) {
+    if (preferredWindow) return preferred;
+    if (otherWindow) return other;
+  }
+  return preferred;
+}
+
 /**
  * Compact icon-button that opens the full transcript dialog. Used on any
  * surface that lists agent tasks (issue activity card, agent detail
@@ -124,11 +156,26 @@ export function TranscriptButton({
     !onOpenTranscript &&
     isTaskMessageTaskId(task.id);
   const sortDirection = useTranscriptViewStore((s) => s.sortDirection);
-  const windowDirection = sortDirection === "newest_first" ? "desc" : "asc";
+  const preferredWindowDirection: TranscriptWindowDirection =
+    sortDirection === "newest_first" ? "desc" : "asc";
+  // Keep the direction that produced the cached window while a complete
+  // result exists. Otherwise switching sort order would mount the other
+  // direction's query and refetch a transcript we already hold in full.
+  const [windowQueryDirection, setWindowQueryDirection] = useState<TranscriptWindowDirection>(() =>
+    initialWindowDirection(queryClient, task.id, preferredWindowDirection),
+  );
+  const windowDirection = windowQueryDirection;
+  // Latch the live path for the duration of an open session. The parent flips
+  // `isLive` to false the moment the task finishes; without the latch the
+  // dialog would drop to empty `loadedItems` mid-view. Staying on the cache
+  // path keeps every delivered seq on screen and lets the dialog take a final
+  // authoritative backfill on the running→terminal transition.
+  const [liveSession, setLiveSession] = useState(false);
   // An ended run can still receive its final messages for about two minutes;
   // mirror `useTaskMessages` so reopening the dialog in that window refetches
   // instead of serving a cached transcript without its tail.
   const settledAt = Date.parse(task.completed_at ?? "") + TASK_MESSAGES_SETTLE_MS;
+  const terminalQueriesEnabled = open && terminalTranscriptMode && !liveSession;
   const windowQuery = useQuery({
     queryKey: chatKeys.taskTranscriptWindow(task.id, windowDirection),
     queryFn: ({ signal }) =>
@@ -137,7 +184,7 @@ export function TranscriptButton({
         direction: windowDirection,
         signal,
       }),
-    enabled: open && terminalTranscriptMode,
+    enabled: terminalQueriesEnabled,
     staleTime: ({ state }) => (state.dataUpdatedAt >= settledAt ? Infinity : 0),
     refetchOnMount: true,
     refetchOnWindowFocus: true,
@@ -147,11 +194,21 @@ export function TranscriptButton({
   const fullQuery = useQuery({
     queryKey: chatKeys.taskTranscriptFull(task.id),
     queryFn: () => api.listTaskMessages(task.id),
-    enabled: open && terminalTranscriptMode && needsFull,
+    enabled: terminalQueriesEnabled && needsFull,
     staleTime: ({ state }) => (state.dataUpdatedAt >= settledAt ? Infinity : 0),
     refetchOnMount: true,
     refetchOnWindowFocus: true,
   });
+  const completeTranscriptResult =
+    Boolean(windowQuery.data && !windowQuery.data.truncated) ||
+    Boolean(fullQuery.data);
+  useEffect(() => {
+    if (!open || completeTranscriptResult) return;
+    if (windowQueryDirection !== preferredWindowDirection) {
+      setWindowQueryDirection(preferredWindowDirection);
+    }
+  }, [open, completeTranscriptResult, preferredWindowDirection, windowQueryDirection]);
+
   const terminalMessages = useMemo(() => {
     if (!terminalTranscriptMode) return [];
     if (!windowData) return fullQuery.data ?? [];
@@ -160,36 +217,43 @@ export function TranscriptButton({
     return withholdBoundaryRun(windowData.messages, windowDirection);
   }, [terminalTranscriptMode, fullQuery.data, windowData, windowDirection]);
   const terminalItems = useMemo(() => buildTimeline(terminalMessages), [terminalMessages]);
-  const transcriptComplete =
-    !terminalTranscriptMode ||
-    (windowData
-      ? !windowData.truncated || Boolean(fullQuery.data)
-      : Boolean(fullQuery.data));
-  const windowFailed =
+  // A failed refresh keeps its cached data on screen, but it can no longer be
+  // presented as the current, complete transcript. The stale flags stay set
+  // while a retry is in flight (status remains "error" until it succeeds), so
+  // the old content never flashes as current mid-retry.
+  const windowStale = windowQuery.isError && Boolean(windowData);
+  const fullStale = fullQuery.isError && Boolean(fullQuery.data);
+  const windowInitialFailed =
     windowQuery.isError && !windowData && !windowQuery.isFetching;
-  const fullFailed =
-    needsFull && !fullQuery.data && fullQuery.isError && !fullQuery.isFetching;
+  const fullInitialFailed =
+    needsFull && fullQuery.isError && !fullQuery.data && !fullQuery.isFetching;
+  const fullReady = Boolean(fullQuery.data) && !fullStale;
+  const windowReady = Boolean(windowData && !windowData.truncated) && !windowStale;
+  const transcriptComplete =
+    !terminalTranscriptMode || fullReady || windowReady;
   const transcriptLoadFailed =
-    terminalTranscriptMode && !fullQuery.data && (windowFailed || fullFailed);
+    terminalTranscriptMode &&
+    !transcriptComplete &&
+    (windowStale || fullStale || windowInitialFailed || fullInitialFailed);
   const refetchWindow = windowQuery.refetch;
   const refetchFull = fullQuery.refetch;
   const retryTranscript = useCallback(() => {
     if (!terminalTranscriptMode) return;
-    if (!windowData) {
+    if (!windowData || windowStale) {
       void refetchWindow();
-      return;
     }
-    if (windowData.truncated && !fullQuery.data) {
+    if (fullStale || (windowData?.truncated && !fullQuery.data)) {
       void refetchFull();
     }
-  }, [terminalTranscriptMode, windowData, fullQuery.data, refetchWindow, refetchFull]);
-
-  // Latch the live path for the duration of an open session. The parent flips
-  // `isLive` to false the moment the task finishes; without the latch the
-  // dialog would drop to empty `loadedItems` mid-view. Staying on the cache
-  // path keeps every delivered seq on screen and lets the dialog take a final
-  // authoritative backfill on the running→terminal transition.
-  const [liveSession, setLiveSession] = useState(false);
+  }, [
+    terminalTranscriptMode,
+    windowData,
+    windowStale,
+    fullQuery.data,
+    fullStale,
+    refetchWindow,
+    refetchFull,
+  ]);
   useEffect(() => {
     if (!open) {
       setLiveSession(false);
@@ -319,6 +383,7 @@ export function TranscriptButton({
             }
             transcriptComplete={transcriptComplete}
             transcriptLoadFailed={transcriptLoadFailed}
+            transcriptStale={windowStale || fullStale}
             onRetryTranscript={transcriptLoadFailed ? retryTranscript : undefined}
             onTranscriptPurged={() => {
               if (terminalTranscriptMode) {

@@ -859,6 +859,7 @@
   "transcript": {
     "loading_full_transcript": "Chargement de la transcription complète...",
     "load_failed": "Impossible de charger la transcription.",
+"refresh_failed": "Impossible d'actualiser la transcription. Le contenu affiché peut ne pas être à jour.",
     "dialog_title": "Transcription d'exécution de l'agent",
     "status_running": "En cours",
     "status_completed": "Terminée",

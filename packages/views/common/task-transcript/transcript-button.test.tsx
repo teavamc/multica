@@ -11,6 +11,7 @@ import {
 import {
   QueryClient,
   QueryClientProvider,
+  focusManager,
 } from "@tanstack/react-query";
 import { api } from "@multica/core/api";
 import {
@@ -70,6 +71,7 @@ vi.mock("./agent-transcript-dialog", () => ({
     items,
     transcriptComplete,
     transcriptLoadFailed,
+    transcriptStale,
     onRetryTranscript,
     onTranscriptPurged,
   }: {
@@ -78,6 +80,7 @@ vi.mock("./agent-transcript-dialog", () => ({
     items: TimelineItem[];
     transcriptComplete?: boolean;
     transcriptLoadFailed?: boolean;
+    transcriptStale?: boolean;
     onRetryTranscript?: () => void;
     onTranscriptPurged?: () => void;
   }) =>
@@ -87,6 +90,7 @@ vi.mock("./agent-transcript-dialog", () => ({
         data-testid="transcript-dialog"
         data-complete={String(transcriptComplete ?? true)}
         data-load-failed={String(Boolean(transcriptLoadFailed))}
+        data-stale={String(Boolean(transcriptStale))}
       >
         <button type="button" onClick={() => onOpenChange(false)}>
           Close
@@ -164,6 +168,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.clearAllMocks();
+  focusManager.setFocused(undefined);
   useTranscriptViewStore.setState({ sortDirection: "chronological", selectedFilterKeys: [] });
 });
 
@@ -426,12 +431,196 @@ describe("TranscriptButton", () => {
     expect(screen.getAllByTestId("event")).toHaveLength(1);
     expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "false");
     expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-stale", "false");
 
     fireEvent.click(retry);
     await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(2));
     expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
     expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "false");
     expect(listTaskMessages).toHaveBeenCalledTimes(2);
+  });
+
+  it("terminal mode: reuses a complete run for both sort orders without another request", async () => {
+    const qc = newClient();
+    listTaskMessagesWindow.mockResolvedValue({
+      messages: [msg(1, "Bash"), msg(2, "Read")],
+      truncated: false,
+    });
+
+    renderWith(
+      qc,
+      <TranscriptButton
+        task={{ ...baseTask, status: "completed", completed_at: "2026-05-15T10:00:10.000Z" }}
+        agentName="Codex"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(2));
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(qc.getQueryData(chatKeys.taskTranscriptWindow(LIVE_TASK_ID, "asc"))).toBeDefined();
+
+    act(() => {
+      useTranscriptViewStore.setState({ sortDirection: "newest_first" });
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(listTaskMessages).not.toHaveBeenCalled();
+    expect(screen.getAllByTestId("event").map((el) => el.getAttribute("data-seq"))).toEqual([
+      "1",
+      "2",
+    ]);
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+
+    act(() => {
+      useTranscriptViewStore.setState({ sortDirection: "chronological" });
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByTestId("event")).toHaveLength(2);
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+  });
+
+  it("terminal mode: reuses a loaded full transcript for both sort orders without another request", async () => {
+    useTranscriptViewStore.setState({ sortDirection: "newest_first" });
+    const qc = newClient();
+    const fullMessages = Array.from({ length: 60 }, (_, index) => msg(index + 1, "Bash"));
+    listTaskMessagesWindow.mockResolvedValue({
+      messages: fullMessages.slice(-50),
+      truncated: true,
+    });
+    listTaskMessages.mockResolvedValue(fullMessages);
+
+    renderWith(
+      qc,
+      <TranscriptButton
+        task={{ ...baseTask, status: "completed", completed_at: "2026-05-15T10:00:10.000Z" }}
+        agentName="Codex"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(60));
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(listTaskMessages).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      useTranscriptViewStore.setState({ sortDirection: "chronological" });
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(listTaskMessages).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByTestId("event")).toHaveLength(60);
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "false");
+
+    act(() => {
+      useTranscriptViewStore.setState({ sortDirection: "newest_first" });
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1);
+    expect(listTaskMessages).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByTestId("event")).toHaveLength(60);
+  });
+
+  it("terminal mode: keeps cached content readable and retries when a reopened long run fails to refresh", async () => {
+    useTranscriptViewStore.setState({ sortDirection: "newest_first" });
+    const qc = newClient();
+    const makeMessages = (count: number) =>
+      Array.from({ length: count }, (_, index) => msg(index + 1, "Bash"));
+    const cached60 = makeMessages(60);
+    listTaskMessagesWindow
+      .mockResolvedValueOnce({ messages: cached60.slice(-50), truncated: true })
+      .mockResolvedValueOnce({ messages: makeMessages(61).slice(-50), truncated: true });
+    listTaskMessages
+      .mockResolvedValueOnce(cached60)
+      .mockRejectedValueOnce(new Error("network"))
+      .mockResolvedValueOnce(makeMessages(61));
+
+    renderWith(
+      qc,
+      <TranscriptButton
+        task={{ ...baseTask, status: "completed", completed_at: new Date().toISOString() }}
+        agentName="Codex"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(60));
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(2);
+    expect(listTaskMessages).toHaveBeenCalledTimes(2);
+    // The previously cached 60 messages remain readable, but no longer claim
+    // to be the complete current transcript.
+    expect(screen.getAllByTestId("event")).toHaveLength(60);
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "false");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-stale", "true");
+
+    fireEvent.click(retry);
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(61));
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "false");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-stale", "false");
+    expect(listTaskMessages).toHaveBeenCalledTimes(3);
+  });
+
+  it("terminal mode: marks a short run stale and retries when a window refocus fails", async () => {
+    const qc = newClient();
+    listTaskMessagesWindow
+      .mockResolvedValueOnce({
+        messages: [msg(1, "Bash"), msg(2, "Read")],
+        truncated: false,
+      })
+      .mockRejectedValueOnce(new Error("network"))
+      .mockResolvedValueOnce({
+        messages: [msg(1, "Bash"), msg(2, "Read"), msg(3, "Bash")],
+        truncated: false,
+      });
+
+    renderWith(
+      qc,
+      <TranscriptButton
+        task={{ ...baseTask, status: "completed", completed_at: new Date().toISOString() }}
+        agentName="Codex"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(2));
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+
+    act(() => {
+      focusManager.setFocused(false);
+    });
+    await act(async () => {
+      focusManager.setFocused(true);
+    });
+    const retry = await screen.findByRole("button", { name: "Try again" });
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByTestId("event")).toHaveLength(2);
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "false");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-stale", "true");
+
+    fireEvent.click(retry);
+    await waitFor(() => expect(screen.getAllByTestId("event")).toHaveLength(3));
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-complete", "true");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-load-failed", "false");
+    expect(screen.getByTestId("transcript-dialog")).toHaveAttribute("data-stale", "false");
+    expect(listTaskMessagesWindow).toHaveBeenCalledTimes(3);
   });
 
   it("terminal mode: removes both window and full query caches after a purge", async () => {
@@ -551,6 +740,12 @@ describe("TranscriptButton", () => {
     // second authoritative backfill rather than blanking to local state.
     expect(screen.getByTestId("transcript-dialog")).toBeInTheDocument();
     await waitFor(() => expect(listTaskMessages).toHaveBeenCalledTimes(2));
+    // The live session keeps the terminal window/full queries disabled until
+    // the dialog closes, so finishing a run doesn't download it a second time.
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(listTaskMessagesWindow).not.toHaveBeenCalled();
 
     // The final tail message still flows in through the shared cache.
     act(() => {
@@ -562,6 +757,13 @@ describe("TranscriptButton", () => {
     await waitFor(() =>
       expect(screen.getAllByTestId("event")).toHaveLength(2),
     );
+    expect(listTaskMessagesWindow).not.toHaveBeenCalled();
+
+    // Closing the live session releases the latch, so the next terminal open
+    // takes the window/full path normally.
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "View transcript" }));
+    await waitFor(() => expect(listTaskMessagesWindow).toHaveBeenCalledTimes(1));
   });
 });
 
