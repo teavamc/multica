@@ -909,12 +909,8 @@
     "failed_indicator": "Ошибка"
   },
   "transcript": {
-    "load_earlier_messages": "Загрузить более ранние сообщения",
-    "loading_earlier_messages": "Загрузка более ранних сообщений...",
-    "load_full_message": "Показать сообщение полностью",
-    "loading_full_message": "Загрузка сообщения полностью...",
-    "load_full_message_failed": "Не удалось загрузить сообщение полностью.",
-    "payload_truncated_note": "Часть содержимого опущена, потому что сообщение слишком большое.",
+    "loading_full_transcript": "Загрузка полного протокола...",
+    "load_failed": "Не удалось загрузить протокол.",
     "dialog_title": "Протокол выполнения агента",
     "status_running": "Выполняется",
     "status_completed": "Завершено",

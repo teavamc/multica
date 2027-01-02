@@ -240,39 +240,6 @@ func (q *Queries) DropAutopilotRunOutput(ctx context.Context, id pgtype.UUID) er
 	return err
 }
 
-const getTaskMessageForTask = `-- name: GetTaskMessageForTask :one
-SELECT id, task_id, seq, type, tool, content, input, output, created_at, output_truncated, call_id
-FROM task_message
-WHERE task_id = $1 AND id = $2
-`
-
-type GetTaskMessageForTaskParams struct {
-	TaskID pgtype.UUID `json:"task_id"`
-	ID     pgtype.UUID `json:"id"`
-}
-
-// One full message row for the transcript dialog's "show full message"
-// action. The page endpoint clips oversized rows to keep a page bounded; this
-// returns the complete stored row scoped to its task.
-func (q *Queries) GetTaskMessageForTask(ctx context.Context, arg GetTaskMessageForTaskParams) (TaskMessage, error) {
-	row := q.db.QueryRow(ctx, getTaskMessageForTask, arg.TaskID, arg.ID)
-	var i TaskMessage
-	err := row.Scan(
-		&i.ID,
-		&i.TaskID,
-		&i.Seq,
-		&i.Type,
-		&i.Tool,
-		&i.Content,
-		&i.Input,
-		&i.Output,
-		&i.CreatedAt,
-		&i.OutputTruncated,
-		&i.CallID,
-	)
-	return i, err
-}
-
 const getTaskMessageReportTarget = `-- name: GetTaskMessageReportTarget :one
 SELECT
     t.id,
@@ -401,37 +368,23 @@ func (q *Queries) ListTaskMessages(ctx context.Context, taskID pgtype.UUID) ([]T
 	return items, nil
 }
 
-const listTaskMessagesPage = `-- name: ListTaskMessagesPage :many
-SELECT id, task_id, seq, type, tool, content, input, output, created_at, output_truncated, call_id
-FROM task_message
+const listTaskMessagesFirst = `-- name: ListTaskMessagesFirst :many
+SELECT id, task_id, seq, type, tool, content, input, output, created_at, output_truncated, call_id FROM task_message
 WHERE task_id = $1
-  AND (seq, id) < (
-    COALESCE($2::int4, 2147483647),
-    COALESCE($3::uuid, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid)
-  )
-ORDER BY seq DESC, id DESC
-LIMIT $4
+ORDER BY seq ASC, id ASC
+LIMIT $2
 `
 
-type ListTaskMessagesPageParams struct {
-	TaskID    pgtype.UUID `json:"task_id"`
-	BeforeSeq pgtype.Int4 `json:"before_seq"`
-	BeforeID  pgtype.UUID `json:"before_id"`
-	PageLimit int32       `json:"page_limit"`
+type ListTaskMessagesFirstParams struct {
+	TaskID pgtype.UUID `json:"task_id"`
+	Limit  int32       `json:"limit"`
 }
 
-// Cursor-paginated transcript page, fetched newest-first and reversed by the
-// handler into chronological order. The open upper bound keeps the
-// (task_id, seq) index in the plan even when no cursor is supplied, and id is
-// the tie-breaker because seq is not unique. The column list matches
-// TaskMessage so the handler can convert each row directly.
-func (q *Queries) ListTaskMessagesPage(ctx context.Context, arg ListTaskMessagesPageParams) ([]TaskMessage, error) {
-	rows, err := q.db.Query(ctx, listTaskMessagesPage,
-		arg.TaskID,
-		arg.BeforeSeq,
-		arg.BeforeID,
-		arg.PageLimit,
-	)
+// The first rows of a transcript in chronological order. The handler asks for
+// limit+1 rows to detect whether a full fetch is needed; id breaks seq ties
+// because a daemon may flush several records with the same seq.
+func (q *Queries) ListTaskMessagesFirst(ctx context.Context, arg ListTaskMessagesFirstParams) ([]TaskMessage, error) {
+	rows, err := q.db.Query(ctx, listTaskMessagesFirst, arg.TaskID, arg.Limit)
 	if err != nil {
 		return nil, err
 	}
@@ -462,30 +415,22 @@ func (q *Queries) ListTaskMessagesPage(ctx context.Context, arg ListTaskMessages
 	return items, nil
 }
 
-const listTaskMessagesPageAfter = `-- name: ListTaskMessagesPageAfter :many
-SELECT id, task_id, seq, type, tool, content, input, output, created_at, output_truncated, call_id
-FROM task_message
+const listTaskMessagesLast = `-- name: ListTaskMessagesLast :many
+SELECT id, task_id, seq, type, tool, content, input, output, created_at, output_truncated, call_id FROM task_message
 WHERE task_id = $1
-  AND (seq, id) > ($2::int4, $3::uuid)
-ORDER BY seq ASC, id ASC
-LIMIT $4
+ORDER BY seq DESC, id DESC
+LIMIT $2
 `
 
-type ListTaskMessagesPageAfterParams struct {
-	TaskID    pgtype.UUID `json:"task_id"`
-	AfterSeq  int32       `json:"after_seq"`
-	AfterID   pgtype.UUID `json:"after_id"`
-	PageLimit int32       `json:"page_limit"`
+type ListTaskMessagesLastParams struct {
+	TaskID pgtype.UUID `json:"task_id"`
+	Limit  int32       `json:"limit"`
 }
 
-// Forward page for reconnect catch-up: oldest rows after the cursor first.
-func (q *Queries) ListTaskMessagesPageAfter(ctx context.Context, arg ListTaskMessagesPageAfterParams) ([]TaskMessage, error) {
-	rows, err := q.db.Query(ctx, listTaskMessagesPageAfter,
-		arg.TaskID,
-		arg.AfterSeq,
-		arg.AfterID,
-		arg.PageLimit,
-	)
+// The last rows of a transcript, fetched newest-first and reversed by the
+// handler into chronological order.
+func (q *Queries) ListTaskMessagesLast(ctx context.Context, arg ListTaskMessagesLastParams) ([]TaskMessage, error) {
+	rows, err := q.db.Query(ctx, listTaskMessagesLast, arg.TaskID, arg.Limit)
 	if err != nil {
 		return nil, err
 	}
@@ -793,46 +738,4 @@ func (q *Queries) PurgeChatSessionTaskContent(ctx context.Context, arg PurgeChat
 		return nil, err
 	}
 	return items, nil
-}
-
-const taskMessagePageHasMore = `-- name: TaskMessagePageHasMore :one
-SELECT
-    EXISTS (
-        SELECT 1 FROM task_message AS m
-        WHERE m.task_id = $1
-          AND (m.seq, m.id) < ($2::int4, $3::uuid)
-    ) AS has_more_before,
-    EXISTS (
-        SELECT 1 FROM task_message AS m
-        WHERE m.task_id = $1
-          AND (m.seq, m.id) > ($4::int4, $5::uuid)
-    ) AS has_more_after
-`
-
-type TaskMessagePageHasMoreParams struct {
-	TargetTaskID pgtype.UUID `json:"target_task_id"`
-	OldestSeq    int32       `json:"oldest_seq"`
-	OldestID     pgtype.UUID `json:"oldest_id"`
-	NewestSeq    int32       `json:"newest_seq"`
-	NewestID     pgtype.UUID `json:"newest_id"`
-}
-
-type TaskMessagePageHasMoreRow struct {
-	HasMoreBefore bool `json:"has_more_before"`
-	HasMoreAfter  bool `json:"has_more_after"`
-}
-
-// One index probe per side for the page boundaries. The page response reports
-// both directions so a client can load older history or catch up newer rows.
-func (q *Queries) TaskMessagePageHasMore(ctx context.Context, arg TaskMessagePageHasMoreParams) (TaskMessagePageHasMoreRow, error) {
-	row := q.db.QueryRow(ctx, taskMessagePageHasMore,
-		arg.TargetTaskID,
-		arg.OldestSeq,
-		arg.OldestID,
-		arg.NewestSeq,
-		arg.NewestID,
-	)
-	var i TaskMessagePageHasMoreRow
-	err := row.Scan(&i.HasMoreBefore, &i.HasMoreAfter)
-	return i, err
 }

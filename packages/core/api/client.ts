@@ -155,8 +155,6 @@ import type {
   RuntimeLocalSkillImportRequest,
   TimelineEntry,
   TaskMessagePayload,
-  TaskMessagesPage,
-  TaskMessageCursor,
   TaskContextReceiptResponse,
   TaskUsage,
   TaskTranscriptPurge,
@@ -521,8 +519,6 @@ import {
   EMPTY_SQUAD_EXPORT_PREVIEW,
   SubscribersListSchema,
   TaskMessageListSchema,
-  TaskMessagePayloadSchema,
-  TaskMessagesPageSchema,
   TaskContextReceiptResponseSchema,
   TaskUsageResponseSchema,
   TaskTranscriptPurgeSchema,
@@ -4361,46 +4357,31 @@ export class ApiClient {
     });
   }
 
-  async listTaskMessagesPage(
+  /**
+   * Fetches one end of a task's transcript. `direction=desc` asks for the
+   * newest messages (the reader starts at the bottom in newest-first order);
+   * asc asks for the oldest. The server reports through a response header
+   * whether the rest of the run still needs to be fetched with
+   * `listTaskMessages`.
+   */
+  async listTaskMessagesWindow(
     taskId: string,
-    params: {
-      before?: TaskMessageCursor | null;
-      after?: TaskMessageCursor | null;
-      limit?: number;
-      signal?: AbortSignal;
-    } = {},
-  ): Promise<TaskMessagesPage> {
-    const limit = params.limit ?? 50;
-    const query = new URLSearchParams({ limit: String(limit) });
-    if (params.before) {
-      query.set("before_seq", String(params.before.seq));
-      query.set("before_id", params.before.id);
-    }
-    if (params.after) {
-      query.set("after_seq", String(params.after.seq));
-      query.set("after_id", params.after.id);
-    }
-    const raw = await this.fetch<unknown>(
-      `/api/tasks/${taskId}/messages/page?${query.toString()}`,
-      { signal: params.signal },
-    );
-    return parseWithFallback<TaskMessagesPage>(
-      raw,
-      TaskMessagesPageSchema,
-      { messages: [], limit, has_more_before: false, has_more_after: false, next_cursor: null, prev_cursor: null },
-      { endpoint: "GET /api/tasks/:id/messages/page" },
-    );
-  }
-
-  /** Fetches one complete task message, used to expand a clipped page row. */
-  async getTaskMessage(taskId: string, messageId: string): Promise<TaskMessagePayload> {
-    const raw = await this.fetch<unknown>(`/api/tasks/${taskId}/messages/${messageId}`);
-    return parseWithFallback<TaskMessagePayload>(
-      raw,
-      TaskMessagePayloadSchema,
-      { task_id: taskId, issue_id: "", seq: 0, type: "text" },
-      { endpoint: "GET /api/tasks/:id/messages/:messageId" },
-    );
+    options: { limit?: number; direction?: "asc" | "desc"; signal?: AbortSignal } = {},
+  ): Promise<{ messages: TaskMessagePayload[]; truncated: boolean }> {
+    const query = new URLSearchParams({
+      limit: String(options.limit ?? 50),
+      direction: options.direction ?? "asc",
+    });
+    const response = await this.fetchRaw(`/api/tasks/${taskId}/messages?${query.toString()}`, {
+      signal: options.signal,
+    });
+    const raw: unknown = await response.json();
+    return {
+      messages: parseWithFallback<TaskMessagePayload[]>(raw, TaskMessageListSchema, [], {
+        endpoint: "GET /api/tasks/:id/messages",
+      }),
+      truncated: response.headers.get("X-Task-Messages-Truncated") === "true",
+    };
   }
 
   /** Clears a finished run's log. Workspace owners and admins only. */

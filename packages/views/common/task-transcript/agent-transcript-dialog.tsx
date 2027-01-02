@@ -101,7 +101,7 @@ import {
   FOLLOW_EDGE_THRESHOLD,
   LINE_SCROLL_PX,
 } from "./transcript-follow";
-import { buildTimeline, isOutputTruncated, type TimelineItem } from "./build-timeline";
+import { isOutputTruncated, type TimelineItem } from "./build-timeline";
 import {
   buildLanes,
   buildSteps,
@@ -198,16 +198,15 @@ interface AgentTranscriptDialogProps {
   /** Called after an admin clears this run's log, so a caller holding its own
    * copy of the timeline can drop it. */
   onTranscriptPurged?: () => void;
-  /** Whether the paginated transcript has older messages to load. */
-  hasOlderMessages?: boolean;
-  isFetchingOlderMessages?: boolean;
-  onLoadOlderMessages?: () => void;
   /**
-   * Whether all transcript pages are loaded. When false (the newest page is
-   * shown while older pages load in the background), run-wide values computed
-   * from the loaded steps are marked incomplete until the rest arrives.
+   * Whether the full transcript is loaded. When false (a starting-end window
+   * is shown while the full transcript loads, or its load failed), run-wide
+   * values computed from the loaded steps are marked incomplete.
    */
   transcriptComplete?: boolean;
+  /** Whether loading the rest of the transcript failed; shows a retry. */
+  transcriptLoadFailed?: boolean;
+  onRetryTranscript?: () => void;
 }
 
 const NO_STEERS: readonly DeliveredSteer[] = [];
@@ -423,10 +422,9 @@ export function AgentTranscriptDialog({
   headerSlot,
   contentState,
   onTranscriptPurged,
-  hasOlderMessages = false,
-  isFetchingOlderMessages = false,
-  onLoadOlderMessages,
   transcriptComplete = true,
+  transcriptLoadFailed = false,
+  onRetryTranscript,
 }: AgentTranscriptDialogProps) {
   const { t } = useT("agents");
   const { t: tIssues } = useT("issues");
@@ -438,6 +436,9 @@ export function AgentTranscriptDialog({
   const { getActorName } = useActorName();
   const [localPurge, setLocalPurge] = useState<{ taskId: string; at: string; by: string } | null>(null);
   const isComplete = transcriptComplete;
+  const incompleteLabel = transcriptLoadFailed
+    ? t(($) => $.transcript.load_failed)
+    : t(($) => $.transcript.loading_full_transcript);
   const purge = task.transcript_purged_at
     ? { at: task.transcript_purged_at, by: task.transcript_purged_by ?? "" }
     : localPurge?.taskId === task.id
@@ -1407,7 +1408,7 @@ export function AgentTranscriptDialog({
               {!isComplete ? (
                 <span
                   className="min-w-0 truncate text-caption text-muted-foreground"
-                  title={t(($) => $.transcript.loading_earlier_messages)}
+                  title={incompleteLabel}
                 >
                   …
                 </span>
@@ -1469,7 +1470,7 @@ export function AgentTranscriptDialog({
               {!isComplete ? (
                 <span
                   className="text-caption text-muted-foreground"
-                  title={t(($) => $.transcript.loading_earlier_messages)}
+                  title={incompleteLabel}
                 >
                   …
                 </span>
@@ -1640,8 +1641,10 @@ export function AgentTranscriptDialog({
                       role="status"
                       className="flex items-center gap-1.5 px-2 py-1.5 text-caption text-muted-foreground"
                     >
-                      <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" />
-                      {t(($) => $.transcript.loading_earlier_messages)}
+                      {!transcriptLoadFailed && (
+                        <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" />
+                      )}
+                      {incompleteLabel}
                     </div>
                   </>
                 )}
@@ -1698,26 +1701,32 @@ export function AgentTranscriptDialog({
 
         {/* ── Unified Waterfall Table (full width, inline details) ─────── */}
         <div className="transcript-wf relative flex min-h-0 flex-1 flex-col" style={waterfallVars}>
-          {!purge && onLoadOlderMessages && (hasOlderMessages || isFetchingOlderMessages) && (
-            <div className="flex shrink-0 justify-center border-b px-3 py-2">
-              {isFetchingOlderMessages ? (
+          {!purge && !contentState && displayRows.length > 0 && !isComplete && (
+            <div className="flex shrink-0 items-center justify-center gap-2 border-b px-3 py-2">
+              {transcriptLoadFailed ? (
+                <>
+                  <span role="alert" className="text-caption text-destructive">
+                    {incompleteLabel}
+                  </span>
+                  {onRetryTranscript && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={onRetryTranscript}
+                    >
+                      {t(($) => $.page.try_again)}
+                    </Button>
+                  )}
+                </>
+              ) : (
                 <span
                   role="status"
                   className="inline-flex items-center gap-1.5 text-caption text-muted-foreground"
                 >
                   <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" />
-                  {t(($) => $.transcript.loading_earlier_messages)}
+                  {incompleteLabel}
                 </span>
-              ) : (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={onLoadOlderMessages}
-                  className="text-muted-foreground"
-                >
-                  {t(($) => $.transcript.load_earlier_messages)}
-                </Button>
               )}
             </div>
           )}
@@ -1781,13 +1790,31 @@ export function AgentTranscriptDialog({
                       time: formatRunTime(purge.at, locale),
                     })}
                   </div>
+                ) : !isComplete ? (
+                  transcriptLoadFailed ? (
+                    <div className="flex flex-col items-center gap-2">
+                      <span role="alert" className="text-body text-muted-foreground">
+                        {incompleteLabel}
+                      </span>
+                      {onRetryTranscript && (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          onClick={onRetryTranscript}
+                        >
+                          {t(($) => $.page.try_again)}
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
+                      {incompleteLabel}
+                    </div>
+                  )
                 ) : transcriptSteps.length === 0 ? (
                   t(($) => $.transcript.no_data)
-                ) : !isComplete && trimmedQuery.length > 0 ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
-                    {t(($) => $.transcript.loading_earlier_messages)}
-                  </div>
                 ) : (
                   t(($) => $.transcript.no_matches)
                 )}
@@ -2497,63 +2524,12 @@ const DISPLAY_CLIP_CHARS = 8000;
 
 export function StepBody({ item }: { item: TimelineItem }) {
   const { t } = useT("agents");
-  const [fullItem, setFullItem] = useState<TimelineItem | null>(null);
-  const [loadingFull, setLoadingFull] = useState(false);
-  const [fullFailed, setFullFailed] = useState(false);
-  useEffect(() => {
-    setFullItem(null);
-    setLoadingFull(false);
-    setFullFailed(false);
-  }, [item.id, item.seq, item.payloadTruncated]);
-  const shown = fullItem ?? item;
-  const detail = useMemo(() => traceEventDetail(shown), [shown]);
-  const image = useMemo(() => readImageResult(shown.output), [shown.output]);
-  const note = isOutputTruncated(shown) ? t(($) => $.transcript.output_truncated_note) : undefined;
-  const loadFull = () => {
-    if (!item.id || !item.taskId || loadingFull) return;
-    setLoadingFull(true);
-    setFullFailed(false);
-    api
-      .getTaskMessage(item.taskId, item.id)
-      .then((message) => {
-        const built = buildTimeline([message])[0];
-        if (built) setFullItem(built);
-        else setFullFailed(true);
-      })
-      .catch(() => setFullFailed(true))
-      .finally(() => setLoadingFull(false));
-  };
-  const clippedFooter =
-    item.payloadTruncated && !fullItem ? (
-      <div className="flex flex-wrap items-center gap-2 border-t border-border/60 px-3 py-2 text-micro text-faint-foreground">
-        <span>{t(($) => $.transcript.payload_truncated_note)}</span>
-        {item.id && item.taskId && (
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={loadFull}
-            disabled={loadingFull}
-          >
-            {loadingFull && (
-              <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" />
-            )}
-            {loadingFull
-              ? t(($) => $.transcript.loading_full_message)
-              : t(($) => $.transcript.load_full_message)}
-          </Button>
-        )}
-        {fullFailed && (
-          <span role="alert" className="text-destructive">
-            {t(($) => $.transcript.load_full_message_failed)}
-          </span>
-        )}
-      </div>
-    ) : null;
+  const detail = useMemo(() => traceEventDetail(item), [item]);
+  const image = useMemo(() => readImageResult(item.output), [item.output]);
+  const note = isOutputTruncated(item) ? t(($) => $.transcript.output_truncated_note) : undefined;
 
-  let body: ReactNode;
   if (image) {
-    body = (
+    return (
       <figure className="px-2 py-1">
         <img
           src={`data:${image.mediaType};base64,${image.base64}`}
@@ -2566,55 +2542,40 @@ export function StepBody({ item }: { item: TimelineItem }) {
         {note && <span className="block pt-1 text-micro text-faint-foreground">{note}</span>}
       </figure>
     );
-  } else {
-    const clipForDisplay = (text: string) =>
-      text.length > DISPLAY_CLIP_CHARS
-        ? `${redactSecrets(text.slice(0, DISPLAY_CLIP_CHARS))}\n${t(($) => $.transcript.display_clipped)}`
-        : redactSecrets(text);
-
-    switch (detail.kind) {
-      case "diff":
-        body = <DiffDetailSurface lines={detail.lines} path={detail.path} />;
-        break;
-      case "patch":
-        body = <PatchDetailSurface files={detail.files} truncated={detail.truncated} />;
-        break;
-      case "file":
-        body = (
-          <FileWriteSurface text={detail.text} lineCount={detail.lineCount} path={detail.path} />
-        );
-        break;
-      case "command":
-        body = (
-          <CommandDetailSurface
-            command={clipForDisplay(detail.command)}
-            params={detail.params && clipForDisplay(detail.params)}
-          />
-        );
-        break;
-      default: {
-        const clipped =
-          shown.type === "tool_result"
-            ? redactSecrets(detail.text)
-            : clipForDisplay(detail.text);
-        const path = shown.type === "tool_use" ? readPathFromInput(shown.input) : undefined;
-        body = (
-          <ToolDetailSurface
-            text={clipped}
-            language={path ? languageForPath(path) : undefined}
-            note={note}
-          />
-        );
-      }
-    }
   }
 
-  return (
-    <>
-      {body}
-      {clippedFooter}
-    </>
-  );
+  const clipForDisplay = (text: string) =>
+    text.length > DISPLAY_CLIP_CHARS
+      ? `${redactSecrets(text.slice(0, DISPLAY_CLIP_CHARS))}\n${t(($) => $.transcript.display_clipped)}`
+      : redactSecrets(text);
+
+  switch (detail.kind) {
+    case "diff":
+      return <DiffDetailSurface lines={detail.lines} path={detail.path} />;
+    case "patch":
+      return <PatchDetailSurface files={detail.files} truncated={detail.truncated} />;
+    case "file":
+      return <FileWriteSurface text={detail.text} lineCount={detail.lineCount} path={detail.path} />;
+    case "command":
+      return (
+        <CommandDetailSurface
+          command={clipForDisplay(detail.command)}
+          params={detail.params && clipForDisplay(detail.params)}
+        />
+      );
+    default: {
+      const clipped =
+        item.type === "tool_result" ? redactSecrets(detail.text) : clipForDisplay(detail.text);
+      const path = item.type === "tool_use" ? readPathFromInput(item.input) : undefined;
+      return (
+        <ToolDetailSurface
+          text={clipped}
+          language={path ? languageForPath(path) : undefined}
+          note={note}
+        />
+      );
+    }
+  }
 }
 
 function readPathFromInput(input: Record<string, unknown> | undefined): string | undefined {

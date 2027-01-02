@@ -7313,23 +7313,12 @@ func (h *Handler) ListTaskMessages(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var (
-		messages []db.TaskMessage
-		err      error
-	)
-	if sinceStr := r.URL.Query().Get("since"); sinceStr != "" {
-		sinceSeq, parseErr := strconv.Atoi(sinceStr)
-		if parseErr != nil {
-			writeError(w, http.StatusBadRequest, "invalid since parameter")
-			return
-		}
-		messages, err = h.Queries.ListTaskMessagesSince(r.Context(), db.ListTaskMessagesSinceParams{
-			TaskID: parseUUID(taskID),
-			Seq:    int32(sinceSeq),
-		})
-	} else {
-		messages, err = h.listTaskMessages(r.Context(), task.ID)
+	query, err := parseTaskMessagesQuery(r)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
 	}
+	result, err := h.readTaskMessages(r.Context(), task.ID, query)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "failed to list task messages")
 		return
@@ -7337,9 +7326,12 @@ func (h *Handler) ListTaskMessages(w http.ResponseWriter, r *http.Request) {
 
 	issueID := uuidToString(task.IssueID)
 
-	resp := make([]protocol.TaskMessagePayload, len(messages))
-	for i, m := range messages {
+	resp := make([]protocol.TaskMessagePayload, len(result.rows))
+	for i, m := range result.rows {
 		resp[i] = taskMessageToPayload(m, taskID, issueID)
+	}
+	if result.truncated {
+		w.Header().Set(HeaderTaskMessagesTruncated, "true")
 	}
 
 	writeJSON(w, http.StatusOK, resp)
@@ -7908,23 +7900,12 @@ func (h *Handler) ListTaskMessagesByUser(w http.ResponseWriter, r *http.Request)
 	taskID := chi.URLParam(r, "taskId")
 	taskUUID := task.ID
 
-	var (
-		messages []db.TaskMessage
-		queryErr error
-	)
-	if sinceStr := r.URL.Query().Get("since"); sinceStr != "" {
-		sinceSeq, parseErr := strconv.Atoi(sinceStr)
-		if parseErr != nil {
-			writeError(w, http.StatusBadRequest, "invalid since parameter")
-			return
-		}
-		messages, queryErr = h.Queries.ListTaskMessagesSince(r.Context(), db.ListTaskMessagesSinceParams{
-			TaskID: taskUUID,
-			Seq:    int32(sinceSeq),
-		})
-	} else {
-		messages, queryErr = h.listTaskMessages(r.Context(), taskUUID)
+	query, err := parseTaskMessagesQuery(r)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
 	}
+	result, queryErr := h.readTaskMessages(r.Context(), taskUUID, query)
 	if queryErr != nil {
 		writeError(w, http.StatusInternalServerError, "failed to list task messages")
 		return
@@ -7944,9 +7925,12 @@ func (h *Handler) ListTaskMessagesByUser(w http.ResponseWriter, r *http.Request)
 
 	issueID := uuidToString(task.IssueID)
 
-	resp := make([]protocol.TaskMessagePayload, len(messages))
-	for i, m := range messages {
+	resp := make([]protocol.TaskMessagePayload, len(result.rows))
+	for i, m := range result.rows {
 		resp[i] = audience.payloadFor(reader, taskMessageToPayload(m, taskID, issueID))
+	}
+	if result.truncated {
+		w.Header().Set(HeaderTaskMessagesTruncated, "true")
 	}
 
 	writeJSON(w, http.StatusOK, resp)

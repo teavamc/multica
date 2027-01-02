@@ -1571,71 +1571,61 @@ describe("ApiClient", () => {
     await expect(client.listAgentTasksPage("agent-1")).resolves.toEqual({ tasks: [], nextCursor: null });
   });
 
-  it("requests task message pages with keyset cursors and signal", async () => {
-    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(new Response(
-      JSON.stringify({
-        messages: [{ task_id: "task-1", issue_id: "issue-1", seq: 2, type: "text", content: "older" }],
-        limit: 2,
-        has_more_before: true,
-        has_more_after: false,
-        next_cursor: { seq: 2, id: "00000000-0000-0000-0000-000000000002" },
-      }),
-      { status: 200, headers: { "Content-Type": "application/json" } },
-    )));
+  it("requests a task message window with limit, direction, and signal", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(
+      JSON.stringify([
+        { task_id: "task-1", issue_id: "issue-1", seq: 2, type: "text", content: "hi" },
+      ]),
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Task-Messages-Truncated": "true",
+        },
+      },
+    ));
     vi.stubGlobal("fetch", fetchMock);
     const client = new ApiClient("https://api.example.test");
     const controller = new AbortController();
-    const page = await client.listTaskMessagesPage("task-1", {
+    const window = await client.listTaskMessagesWindow("task-1", {
       limit: 2,
-      before: { seq: 4, id: "00000000-0000-0000-0000-000000000004" },
+      direction: "desc",
       signal: controller.signal,
     });
     const request = new URL(fetchMock.mock.calls[0]![0]);
-    expect(request.pathname).toBe("/api/tasks/task-1/messages/page");
+    expect(request.pathname).toBe("/api/tasks/task-1/messages");
     expect(request.searchParams.get("limit")).toBe("2");
-    expect(request.searchParams.get("before_seq")).toBe("4");
-    expect(request.searchParams.get("before_id")).toBe("00000000-0000-0000-0000-000000000004");
+    expect(request.searchParams.get("direction")).toBe("desc");
     expect(fetchMock.mock.calls[0]![1].signal).toBe(controller.signal);
-    expect(page.messages.map((m) => m.seq)).toEqual([2]);
-    expect(page.next_cursor).toEqual({ seq: 2, id: "00000000-0000-0000-0000-000000000002" });
-    expect(page.has_more_before).toBe(true);
+    expect(window.messages.map((m) => m.seq)).toEqual([2]);
+    expect(window.truncated).toBe(true);
   });
 
-  it("fetches one complete task message by id", async () => {
+  it("defaults task message windows to 50 ascending rows and treats a missing header as complete", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(
-      JSON.stringify({
-        id: "msg-1",
-        task_id: "task-1",
-        issue_id: "issue-1",
-        seq: 7,
-        type: "tool_result",
-        tool: "Bash",
-        output: "full output",
-      }),
+      JSON.stringify([{ task_id: "task-1", issue_id: "issue-1", seq: 1, type: "text" }]),
       { status: 200, headers: { "Content-Type": "application/json" } },
     ));
     vi.stubGlobal("fetch", fetchMock);
     const client = new ApiClient("https://api.example.test");
-    const message = await client.getTaskMessage("task-1", "msg-1");
+    await expect(client.listTaskMessagesWindow("task-1")).resolves.toMatchObject({
+      messages: [{ seq: 1 }],
+      truncated: false,
+    });
     const request = new URL(fetchMock.mock.calls[0]![0]);
-    expect(request.pathname).toBe("/api/tasks/task-1/messages/msg-1");
-    expect(message.id).toBe("msg-1");
-    expect(message.output).toBe("full output");
+    expect(request.searchParams.get("limit")).toBe("50");
+    expect(request.searchParams.get("direction")).toBe("asc");
   });
 
-  it("falls back to an empty task message page for a malformed response", async () => {
+  it("falls back to an empty task message window for a malformed response", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
       JSON.stringify({ messages: "nope" }),
       { status: 200, headers: { "Content-Type": "application/json" } },
     )));
     const client = new ApiClient("https://api.example.test");
-    await expect(client.listTaskMessagesPage("task-1")).resolves.toEqual({
+    await expect(client.listTaskMessagesWindow("task-1")).resolves.toEqual({
       messages: [],
-      limit: 50,
-      has_more_before: false,
-      has_more_after: false,
-      next_cursor: null,
-      prev_cursor: null,
+      truncated: false,
     });
   });
 

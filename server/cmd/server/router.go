@@ -115,6 +115,7 @@ var corsExposedHeaders = append([]string{
 	handler.HeaderActiveRunsTruncated,
 	handler.HeaderAgentTasksNextCursor,
 	handler.HeaderDashboardHistoryLimit,
+	handler.HeaderTaskMessagesTruncated,
 }, middleware.APIRateLimitHeaders()...)
 
 // logSecretboxGateDisabled explains why a secretbox-gated integration stayed
@@ -1933,7 +1934,6 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		r.Post("/tasks/{taskId}/rate-limits", h.ReportTaskRateLimits)
 		r.Post("/tasks/{taskId}/messages", h.ReportTaskMessages)
 		r.Get("/tasks/{taskId}/messages", h.ListTaskMessages)
-		r.Get("/tasks/{taskId}/messages/page", h.ListTaskMessagesPage)
 		r.Post("/tasks/{taskId}/cancel-ack", h.AckTaskCancelled)
 		r.Post("/tasks/{taskId}/process-cleanup-confirmed", h.ConfirmTaskProcessCleanup)
 
@@ -2640,8 +2640,6 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 
 			// Task messages (user-facing, not daemon auth)
 			r.Get("/api/tasks/{taskId}/messages", h.ListTaskMessagesByUser)
-			r.Get("/api/tasks/{taskId}/messages/page", h.ListTaskMessagesByUserPage)
-			r.Get("/api/tasks/{taskId}/messages/{messageId}", h.GetTaskMessageByUser)
 			r.With(handler.RequireHumanActor).Delete("/api/tasks/{taskId}/messages", h.PurgeTaskTranscript)
 			r.Get("/api/tasks/{taskId}/context-receipt", h.GetTaskContextReceipt)
 			r.Get("/api/tasks/{taskId}/usage", h.GetTaskUsageByUser)

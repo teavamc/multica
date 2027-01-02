@@ -6,6 +6,7 @@ import {
   buildTimeline,
   coalesceTimelineItems,
   isOutputTruncated,
+  withholdBoundaryRun,
   type TimelineItem,
 } from "./build-timeline";
 
@@ -95,23 +96,6 @@ describe("task transcript timeline", () => {
     expect(items[0]?.content).toBe("Authorization: Bearer [REDACTED]");
     expect(items[0]?.content).not.toContain("abc123xyz");
     expect(items[0]?.content).not.toContain("def456");
-  });
-
-  it("keeps a clipped paginated fragment standalone with its message id and task", () => {
-    const items = buildTimeline([
-      {
-        ...message(1, "text", "hello "),
-        id: "00000000-0000-0000-0000-000000000001",
-        payload_truncated: true,
-      },
-      { ...message(2, "text", "world") },
-    ]);
-
-    expect(items).toHaveLength(2);
-    expect(items[0]?.payloadTruncated).toBe(true);
-    expect(items[0]?.id).toBe("00000000-0000-0000-0000-000000000001");
-    expect(items[0]?.taskId).toBe("task-1");
-    expect(items[1]?.payloadTruncated).toBeUndefined();
   });
 
   it("keeps the latest created_at when coalescing streaming fragments", () => {
@@ -219,5 +203,58 @@ describe("reusing work across rebuilds", () => {
 
     expect(before[0]?.content).toBe("first body");
     expect(after[0]?.content).toBe("second body");
+  });
+});
+
+
+describe("withholdBoundaryRun", () => {
+  it("withholds the trailing streaming run cut by an ascending window", () => {
+    const messages = [
+      message(1, "tool_use", "Bash"),
+      message(2, "text", "first paragraph"),
+      message(3, "text", "second paragraph"),
+    ];
+    expect(withholdBoundaryRun(messages, "asc").map((m) => m.seq)).toEqual([1]);
+
+    // Only the contiguous run touching the cut is withheld; earlier text stays.
+    const split = [
+      message(1, "text", "earlier reply"),
+      message(2, "tool_use", "Read"),
+      message(3, "text", "still streaming"),
+    ];
+    expect(withholdBoundaryRun(split, "asc").map((m) => m.seq)).toEqual([1, 2]);
+  });
+
+  it("withholds the leading streaming run cut by a descending window", () => {
+    const messages = [
+      message(1, "thinking", "mid thought"),
+      message(2, "thinking", "more thought"),
+      message(3, "tool_use", "Bash"),
+    ];
+    expect(withholdBoundaryRun(messages, "desc").map((m) => m.seq)).toEqual([3]);
+
+    const split = [
+      message(1, "text", "still streaming"),
+      message(2, "tool_result", "ok"),
+      message(3, "text", "complete reply"),
+    ];
+    expect(withholdBoundaryRun(split, "desc").map((m) => m.seq)).toEqual([2, 3]);
+  });
+
+  it("keeps complete non-streaming boundary rows and empty windows", () => {
+    const messages = [
+      message(1, "tool_use", "Read"),
+      message(2, "tool_result", "file contents"),
+    ];
+    expect(withholdBoundaryRun(messages, "asc").map((m) => m.seq)).toEqual([1, 2]);
+    expect(withholdBoundaryRun(messages, "desc").map((m) => m.seq)).toEqual([1, 2]);
+    expect(withholdBoundaryRun([], "asc")).toEqual([]);
+    expect(withholdBoundaryRun([], "desc")).toEqual([]);
+  });
+
+  it("withholds an all-streaming window until the full transcript arrives", () => {
+    const messages = [message(1, "text", "part one "), message(2, "text", "part two")];
+    expect(withholdBoundaryRun(messages, "asc")).toEqual([]);
+    expect(withholdBoundaryRun(messages, "desc")).toEqual([]);
   });
 });

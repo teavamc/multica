@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Loader2, ScrollText } from "@multica/ui/icons";
-import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { cn } from "@multica/ui/lib/utils";
 import {
   Tooltip,
@@ -15,8 +15,8 @@ import {
   chatKeys,
   isTaskMessageTaskId,
   taskMessagesOptions,
-  taskMessagesPageOptions,
 } from "@multica/core/chat/queries";
+import { useTranscriptViewStore } from "@multica/core/agents/stores";
 import { ISSUE_REALTIME_FALLBACK_POLL_MS } from "@multica/core/issues/queries";
 import {
   useOptionalWS,
@@ -26,7 +26,7 @@ import {
 import type { AgentTask } from "@multica/core/types/agent";
 import type { TaskMessagePayload } from "@multica/core/types/events";
 import { AgentTranscriptDialog } from "./agent-transcript-dialog";
-import { buildTimeline, type TimelineItem } from "./build-timeline";
+import { buildTimeline, withholdBoundaryRun, type TimelineItem } from "./build-timeline";
 
 interface TranscriptButtonProps {
   task: AgentTask;
@@ -34,10 +34,11 @@ interface TranscriptButtonProps {
   /**
    * Pre-loaded timeline. When provided the button skips the fetch and opens
    * the dialog immediately — used by surfaces that already own an accumulating
-   * timeline. Omit for terminal tasks; the button fetches the newest page via
-   * `api.listTaskMessagesPage` and loads older pages on demand. Omit for live
-   * tasks too: the button then subscribes to the shared task-messages cache
-   * so the dialog keeps growing as new events arrive.
+   * timeline. Omit for terminal tasks; the button fetches the first 50 rows
+   * from the reading end and, if the run is longer, replaces them with the
+   * complete transcript. Omit for live tasks too: the button then subscribes
+   * to the shared task-messages cache so the dialog keeps growing as new
+   * events arrive.
    */
   items?: TimelineItem[];
   isLive?: boolean;
@@ -77,8 +78,8 @@ interface TranscriptButtonProps {
  *    subscribe to the shared `["task-messages", taskId]` cache (seeded by the
  *    WS `task:message` stream) so the open dialog keeps growing in real time,
  *    and force a seq-merged backfill on open to heal any WS reconnect gap.
- *  - Lazy: terminal tasks fetch the newest transcript page on first click
- *    and request older pages through the cursor.
+ *  - Terminal: fetch the first 50 rows from the reading end, then the full
+ *    transcript once if the window was cut.
  */
 export function TranscriptButton({
   task,
@@ -113,47 +114,75 @@ export function TranscriptButton({
   const liveCacheMode =
     isLive && providedItems === undefined && isTaskMessageTaskId(task.id);
 
-  // Terminal own-dialog mode loads the newest transcript page first and asks
-  // for older pages on demand. The hosted `onOpenTranscript` path keeps its
-  // one-shot snapshot contract; it is used by the activity tab's list host.
-  const terminalPageMode =
+  // Terminal own-dialog mode loads 50 rows from the reader's starting end,
+  // then replaces them with the full transcript once when that window was cut.
+  // The hosted `onOpenTranscript` path keeps its one-shot snapshot contract; it
+  // is used by the activity tab's list host.
+  const terminalTranscriptMode =
     providedItems === undefined &&
     !liveCacheMode &&
     !onOpenTranscript &&
     isTaskMessageTaskId(task.id);
+  const sortDirection = useTranscriptViewStore((s) => s.sortDirection);
+  const windowDirection = sortDirection === "newest_first" ? "desc" : "asc";
   // An ended run can still receive its final messages for about two minutes;
   // mirror `useTaskMessages` so reopening the dialog in that window refetches
   // instead of serving a cached transcript without its tail.
   const settledAt = Date.parse(task.completed_at ?? "") + TASK_MESSAGES_SETTLE_MS;
-  const pageQuery = useInfiniteQuery({
-    ...taskMessagesPageOptions(task.id),
-    enabled: open && terminalPageMode,
+  const windowQuery = useQuery({
+    queryKey: chatKeys.taskTranscriptWindow(task.id, windowDirection),
+    queryFn: ({ signal }) =>
+      api.listTaskMessagesWindow(task.id, {
+        limit: 50,
+        direction: windowDirection,
+        signal,
+      }),
+    enabled: open && terminalTranscriptMode,
     staleTime: ({ state }) => (state.dataUpdatedAt >= settledAt ? Infinity : 0),
     refetchOnMount: true,
     refetchOnWindowFocus: true,
   });
-  const {
-    hasNextPage: hasOlderPages,
-    isFetchingNextPage: isFetchingOlderPages,
-    isFetchNextPageError: olderPagesFailed,
-    fetchNextPage,
-  } = pageQuery;
-  const pageMessages = useMemo(() => {
-    const pages = pageQuery.data?.pages ?? [];
-    return [...pages].reverse().flatMap((page) => page.messages);
-  }, [pageQuery.data]);
-  const pageItems = useMemo(() => buildTimeline(pageMessages), [pageMessages]);
+  const windowData = windowQuery.data;
+  const needsFull = Boolean(windowData?.truncated);
+  const fullQuery = useQuery({
+    queryKey: chatKeys.taskTranscriptFull(task.id),
+    queryFn: () => api.listTaskMessages(task.id),
+    enabled: open && terminalTranscriptMode && needsFull,
+    staleTime: ({ state }) => (state.dataUpdatedAt >= settledAt ? Infinity : 0),
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
+  });
+  const terminalMessages = useMemo(() => {
+    if (!terminalTranscriptMode) return [];
+    if (!windowData) return fullQuery.data ?? [];
+    if (!windowData.truncated) return windowData.messages;
+    if (fullQuery.data) return fullQuery.data;
+    return withholdBoundaryRun(windowData.messages, windowDirection);
+  }, [terminalTranscriptMode, fullQuery.data, windowData, windowDirection]);
+  const terminalItems = useMemo(() => buildTimeline(terminalMessages), [terminalMessages]);
   const transcriptComplete =
-    !terminalPageMode || (Boolean(pageQuery.data) && !hasOlderPages);
-
-  // Show the newest page immediately, then load the remaining older pages in
-  // the background so step counts, stats, search and Copy all cover the whole
-  // run. A failed page stops the loop and leaves the retry button visible.
-  useEffect(() => {
-    if (!open || !terminalPageMode) return;
-    if (!hasOlderPages || isFetchingOlderPages || olderPagesFailed) return;
-    void fetchNextPage();
-  }, [open, terminalPageMode, hasOlderPages, isFetchingOlderPages, olderPagesFailed, fetchNextPage]);
+    !terminalTranscriptMode ||
+    (windowData
+      ? !windowData.truncated || Boolean(fullQuery.data)
+      : Boolean(fullQuery.data));
+  const windowFailed =
+    windowQuery.isError && !windowData && !windowQuery.isFetching;
+  const fullFailed =
+    needsFull && !fullQuery.data && fullQuery.isError && !fullQuery.isFetching;
+  const transcriptLoadFailed =
+    terminalTranscriptMode && !fullQuery.data && (windowFailed || fullFailed);
+  const refetchWindow = windowQuery.refetch;
+  const refetchFull = fullQuery.refetch;
+  const retryTranscript = useCallback(() => {
+    if (!terminalTranscriptMode) return;
+    if (!windowData) {
+      void refetchWindow();
+      return;
+    }
+    if (windowData.truncated && !fullQuery.data) {
+      void refetchFull();
+    }
+  }, [terminalTranscriptMode, windowData, fullQuery.data, refetchWindow, refetchFull]);
 
   // Latch the live path for the duration of an open session. The parent flips
   // `isLive` to false the moment the task finishes; without the latch the
@@ -171,10 +200,16 @@ export function TranscriptButton({
     }
   }, [liveCacheMode, open]);
 
-  // Live mode renders from the cache; terminal page mode from the paginated
-  // query; lazy/provided modes from local state.
-  const items = providedItems ?? (terminalPageMode ? pageItems : loadedItems ?? []);
-  const buttonLoading = loading || (terminalPageMode && open && pageQuery.isLoading);
+  // Live mode renders from the cache; terminal mode from the window/full
+  // queries; lazy/provided modes from local state.
+  const items = providedItems ?? (terminalTranscriptMode ? terminalItems : loadedItems ?? []);
+  const buttonLoading =
+    loading ||
+    (terminalTranscriptMode &&
+      open &&
+      windowQuery.isFetching &&
+      !windowData &&
+      !fullQuery.data);
 
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
@@ -187,7 +222,7 @@ export function TranscriptButton({
         setOpen(true, keyboard);
         return;
       }
-      if (terminalPageMode) {
+      if (terminalTranscriptMode) {
         setOpen(true, keyboard);
         return;
       }
@@ -214,7 +249,7 @@ export function TranscriptButton({
         })
         .finally(() => setLoading(false));
     },
-    [liveCacheMode, terminalPageMode, providedItems, loadedItems, setOpen, task.id, onOpenTranscript],
+    [liveCacheMode, terminalTranscriptMode, providedItems, loadedItems, setOpen, task.id, onOpenTranscript],
   );
 
   useEffect(() => {
@@ -275,21 +310,19 @@ export function TranscriptButton({
             finalFocus={returnFocus}
             headerSlot={headerSlot}
             contentState={
-              terminalPageMode && pageQuery.isLoading ? (
+              terminalTranscriptMode &&
+              windowQuery.isFetching &&
+              !windowData &&
+              !fullQuery.data ? (
                 <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
               ) : undefined
             }
             transcriptComplete={transcriptComplete}
-            hasOlderMessages={terminalPageMode && hasOlderPages}
-            isFetchingOlderMessages={terminalPageMode && isFetchingOlderPages}
-            onLoadOlderMessages={
-              terminalPageMode && hasOlderPages
-                ? () => { void fetchNextPage(); }
-                : undefined
-            }
+            transcriptLoadFailed={transcriptLoadFailed}
+            onRetryTranscript={transcriptLoadFailed ? retryTranscript : undefined}
             onTranscriptPurged={() => {
-              if (terminalPageMode) {
-                queryClient.removeQueries({ queryKey: chatKeys.taskMessagesPage(task.id) });
+              if (terminalTranscriptMode) {
+                queryClient.removeQueries({ queryKey: chatKeys.taskTranscript(task.id) });
               } else {
                 setLoadedItems([]);
               }

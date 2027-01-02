@@ -4,10 +4,6 @@ import { redactSecrets } from "./redact";
 /** A unified timeline entry: tool calls, thinking, text, errors, and notices in chronological order. */
 export interface TimelineItem {
   seq: number;
-  /** Stored row UUID when the source message carried one (paginated rows). */
-  id?: string;
-  /** Task that owns the message, for on-demand full-message fetches. */
-  taskId?: string;
   type: "tool_use" | "tool_result" | "thinking" | "text" | "error" | "notice";
   tool?: string;
   /** Opaque identity for pairing tool events within a backend execution. */
@@ -22,8 +18,6 @@ export interface TimelineItem {
    */
   output_truncated?: boolean;
   created_at?: string;
-  /** The paginated transcript endpoint clipped this row to its item budget. */
-  payloadTruncated?: boolean;
   /** The server withheld this tool call's input and output from the viewer. */
   detailsHidden?: boolean;
 }
@@ -112,7 +106,6 @@ function sameMembers(a: readonly TaskMessagePayload[], b: readonly TaskMessagePa
 /** Merge one coalescing run into its item, exactly as `coalesceTimelineItems` would. */
 function mergeRun(run: readonly TaskMessagePayload[]): TimelineItem {
   const first = run[0]!;
-  const truncated = run.find((message) => message.payload_truncated);
   let content = first.content;
   let createdAt = first.created_at;
   for (const message of run.slice(1)) {
@@ -121,8 +114,6 @@ function mergeRun(run: readonly TaskMessagePayload[]): TimelineItem {
   }
   return {
     seq: first.seq,
-    id: truncated?.id ?? first.id,
-    taskId: first.task_id,
     type: first.type,
     tool: first.tool,
     callId: first.call_id,
@@ -131,7 +122,6 @@ function mergeRun(run: readonly TaskMessagePayload[]): TimelineItem {
     output: first.output,
     output_truncated: first.output_truncated,
     created_at: createdAt,
-    ...(truncated ? { payloadTruncated: true } : {}),
     ...(first.details_hidden ? { detailsHidden: true } : {}),
   };
 }
@@ -154,13 +144,7 @@ export function buildTimeline(msgs: TaskMessagePayload[]): TimelineItem[] {
     const previous = run[run.length - 1];
     // Same rule as `canMergeStreamingText`, read off the messages: a run's type
     // is its first message's, and every member shares it.
-    if (
-      previous &&
-      (previous.type === "text" || previous.type === "thinking") &&
-      previous.type === msg.type &&
-      !previous.payload_truncated &&
-      !msg.payload_truncated
-    ) {
+    if (previous && (previous.type === "text" || previous.type === "thinking") && previous.type === msg.type) {
       run.push(msg);
       continue;
     }
@@ -170,4 +154,37 @@ export function buildTimeline(msgs: TaskMessagePayload[]): TimelineItem[] {
   if (run.length > 0) out.push(buildRun(run));
 
   return out;
+}
+
+function isStreamingMessage(message: TaskMessagePayload): boolean {
+  return message.type === "text" || message.type === "thinking";
+}
+
+/**
+ * Drop the streaming fragment run that a truncated window cuts in half.
+ *
+ * The window is one end of the transcript: `asc` holds the oldest rows and
+ * cuts at the end, `desc` holds the newest rows and cuts at the start. Text
+ * and thinking rows are coalesced across adjacent flushes, so a run touching
+ * that cut may continue past it. Withhold the whole run until the full
+ * transcript arrives rather than render a sentence truncated mid-flight.
+ */
+export function withholdBoundaryRun(
+  messages: readonly TaskMessagePayload[],
+  direction: "asc" | "desc",
+): TaskMessagePayload[] {
+  const ordered = [...messages].sort((a, b) => a.seq - b.seq);
+  if (ordered.length === 0) return ordered;
+  if (direction === "asc") {
+    const last = ordered[ordered.length - 1]!;
+    if (!isStreamingMessage(last)) return ordered;
+    let start = ordered.length - 1;
+    while (start > 0 && ordered[start - 1]!.type === last.type) start -= 1;
+    return ordered.slice(0, start);
+  }
+  const first = ordered[0]!;
+  if (!isStreamingMessage(first)) return ordered;
+  let end = 1;
+  while (end < ordered.length && ordered[end]!.type === first.type) end += 1;
+  return ordered.slice(end);
 }
